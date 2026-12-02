@@ -1,37 +1,50 @@
 project:
   type: website
-  output-dir: docs
-  
+  output-dir: _site
+  # Only these files become pages (README, admin, etc. are left out)
+  render:
+    - index.md
+    - artworks.md
+    - events.md
+    - lab.md
+    - library.md
+    - cv.md
+    - artworks/*.md
+    - events/*.md
+    - lab/*.md
+    - library/*.md
+  # Files copied as they are into the published site
+  resources:
+    - CNAME
+    - images/
+    - assets/
+    - admin/
+
 website:
-  title: "Peluffo & Turletti"
-  favicon: et_favicon.png
+  title: "Enrico Turletti"
+  site-url: "https://enricoturletti.com"
+  favicon: assets/favicon.png
+  page-navigation: false
+  draft-mode: gone
   open-graph:
     locale: "en"
     site-name: "Enrico Turletti"
     description: "Enrico Turletti is an artist interested in ecological art and postmedia practices. He has a transdisciplinary approach that moves through posthuman philosophy, computer science, visual and sound."
-    image: "et_favicon.png"
-  sidebar: 
-    style: "floating"
-    alignment: center
-    search: false
-    contents:
-        - exhibitions.qmd
+    image: assets/favicon.png
+
+lang: en
+filters:
+  - _filters/site.lua
+
 format:
   html:
-    theme: 
-      - default
-      - custom.scss
-    backgroundcolor: "#ffffff"
-    mainfont: Sanfrisco
-    toc: true
-    toc-location: right
-    grid:
-      sidebar-width: 250px
-      body-width: 900px
-      margin-width: 220px
-      gutter-width: 1.5rem
-filters: 
-  - externalink.lua
-
-
-
+    theme: none
+    minimal: true
+    css: assets/site.css
+    title-block-style: none
+    toc: false
+    anchor-sections: false
+    format-links: false
+    link-external-icon: false
+    smooth-scroll: false
+    description: "Enrico Turletti is an artist interested in ecological art and postmedia practices."

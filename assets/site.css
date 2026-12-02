@@ -1,0 +1,134 @@
+/* =========================================================
+   Enrico Turletti — site style
+   Proportions taken from the design mockups (1440 px wide):
+   left margin 75 px, right column at 600 px, text 30 px / 38 px.
+   ========================================================= */
+
+:root {
+  --ink: #232323;
+  --muted: #8a8a8a;
+  --paper: #ffffff;
+  --size: clamp(17px, 2.08vw, 30px);
+  --lead: 1.27;
+  --line: calc(var(--size) * var(--lead));
+  --pad-x: 5.2vw;
+  --pad-top: 4.6vw;
+  --col: 41.7vw;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  font-size: var(--size);
+  line-height: var(--lead);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Quarto wrappers: neutralise default spacing */
+#quarto-content, main.content, #quarto-document-content { margin: 0; padding: 0; max-width: none; }
+header#title-block-header, .quarto-title-block, #quarto-header { display: none; }
+
+a { color: inherit; text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+
+p { margin: 0 0 var(--line); }
+em, i { font-style: italic; }
+strong, b { font-weight: 600; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Two-column layout ---------- */
+
+.site {
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  min-height: 100vh;
+  padding: var(--pad-top) var(--pad-x) calc(var(--pad-top) * 2) 0;
+}
+
+.site-nav {
+  padding-left: var(--pad-x);
+  padding-right: 1.2em;
+  align-self: start;
+  position: sticky;
+  top: var(--pad-top);
+}
+
+.site-content { max-width: 34em; min-width: 0; }
+
+/* ---------- Left column ---------- */
+
+.site-title { display: inline-block; }
+
+.nav-list {
+  list-style: none;
+  margin: calc(var(--line) * 0.9) 0 0;
+  padding: 0;
+}
+.nav-list li { margin: 0; }
+
+.nav-list a.active,
+.nav-list a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
+
+.back { display: inline-block; margin-top: var(--line); }
+
+/* ---------- Right column ---------- */
+
+.site-content > :first-child { margin-top: 0; }
+.site-content p:last-child { margin-bottom: 0; }
+.site-content ul, .site-content ol { margin: 0 0 var(--line); padding-left: 1.1em; }
+.site-content h2, .site-content h3 { font-size: 1em; font-weight: 400; margin: 0; }
+
+.info { margin-top: var(--line); }
+.info.first { margin-top: 0; }
+.info p { margin-bottom: var(--line); }
+.info p:last-child { margin-bottom: 0; }
+
+.contacts { margin-top: var(--line); }
+
+/* Images */
+.images { margin-top: var(--line); display: grid; gap: calc(var(--line) * 0.6); }
+.figure { margin: 0; }
+.figure img { display: block; width: 100%; height: auto; }
+.caption { font-size: 0.6em; line-height: 1.35; color: var(--muted); margin-top: 0.4em; }
+
+/* Audio / video players */
+.embed { margin: var(--line) 0; }
+.embed p { margin: 0; }
+.embed iframe { display: block; width: 100%; max-width: 100%; border: 0; }
+.embed iframe[src*="youtube"], .embed iframe[src*="vimeo"] { aspect-ratio: 16 / 9; height: auto; }
+
+/* Library */
+.bibliography p { margin: 0; }
+.bibliography .note { color: var(--muted); }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 800px) {
+  :root { --pad-x: 22px; --pad-top: 24px; }
+  .site { display: block; padding: var(--pad-top) var(--pad-x) 64px; }
+  .site-nav { position: static; padding: 0; margin-bottom: calc(var(--line) * 1.6); }
+  .site-content { max-width: none; }
+}
+
+@media print {
+  .site { display: block; padding: 0; }
+  .site-nav { display: none; }
+}

@@ -1,0 +1,22 @@
+title: Curriculum Vitae
+nav_title: CV
+order: 5
+download_label: Download full CV
+pdf: ""
+sections:
+  - title: Education
+    auto: none
+    entries:
+      - text: MA in New Technologies for the Arts, Albertina Academy of Fine Arts, Turin (2023)
+      - text: BA in Performing Arts, University of Turin, Turin (2020)
+  - title: Exhibitions
+    auto: events
+    entries: []
+  - title: Collection
+    auto: none
+    entries:
+      - text: "*Gallus gallus. Diary of 10 Nights in August*, artbook, 2024. Interspecies Library, New York City (NY), United States of America."
+  - title: Publications
+    auto: none
+    entries:
+      - text: Turletti, Enrico. 2026. "Per un'economia clorofilliana, ecologica e solidale". *R-Esistenze*, vol. 5, pp. XX–XX.

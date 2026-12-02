@@ -1,0 +1,262 @@
+# =========================================================
+#  Sveltia CMS — pannello di gestione del sito
+#  Apri:  http://localhost:PORTA/admin/  (durante "quarto preview")
+#  poi "Work with Local Repository" e scegli la cartella del sito.
+# =========================================================
+
+backend:
+  name: github
+  repo: duckt14/duckt14.github.io
+  branch: main
+
+# Dove finiscono le immagini caricate dal pannello
+media_folder: images/uploads
+public_folder: /images/uploads
+
+site_url: https://enricoturletti.com
+display_url: https://enricoturletti.com
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+
+  # -------------------------------------------------------
+  - name: artworks
+    label: Artworks
+    label_singular: Artwork
+    description: Progetti artistici. I luoghi in cui un'opera è stata esposta si aggiungono dalla scheda dell'evento.
+    folder: artworks
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{title}}"
+    summary: "{{title}} ({{year}})"
+    sortable_fields: [title, year]
+    fields:
+      - { name: title, label: Titolo, widget: string }
+      - { name: nav_title, label: Titolo breve nel menu, widget: string, required: false, hint: "Facoltativo: usato nel menu a sinistra se il titolo è lungo." }
+      - { name: draft, label: Bozza (non pubblicata), widget: boolean, default: false, required: false }
+      - { name: year, label: Anno, widget: number, value_type: int, required: false }
+      - { name: kind, label: Tipologia, widget: string, required: false, hint: "Es. audiovisual installation. Compare nella scheda e nel CV." }
+      - { name: collaborators, label: Con (collaboratori), widget: list, required: false, hint: "Un nome per riga." }
+      - { name: materials, label: Materiali, widget: list, required: false }
+      - name: tools
+        label: Strumenti del Lab usati
+        widget: relation
+        collection: lab
+        value_field: "{{slug}}"
+        display_fields: [title]
+        search_fields: [title]
+        multiple: true
+        required: false
+      - name: embeds
+        label: Audio / video (codice di incorporamento)
+        widget: list
+        required: false
+        hint: "Incolla il codice 'Embed' di Bandcamp, SoundCloud o YouTube."
+        fields:
+          - { name: code, label: Codice, widget: text }
+      - name: links
+        label: Link
+        widget: list
+        required: false
+        fields:
+          - { name: label, label: Testo, widget: string }
+          - { name: url, label: Indirizzo, widget: string }
+      - name: images
+        label: Immagini
+        widget: list
+        required: false
+        fields:
+          - { name: image, label: Immagine, widget: image }
+          - { name: caption, label: Didascalia, widget: string, required: false }
+      - { name: order, label: Ordine manuale, widget: number, value_type: int, required: false, hint: "Lascia vuoto: le opere sono ordinate per anno. Un numero più alto porta l'opera più in alto." }
+      - { name: body, label: Descrizione, widget: markdown, required: false }
+
+  # -------------------------------------------------------
+  - name: events
+    label: Events
+    label_singular: Event
+    description: Mostre, festival, eventi. Qui si collegano le opere esposte.
+    folder: events
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{title}}"
+    summary: "{{title}} — {{date_start}}"
+    sortable_fields: [title, date_start]
+    fields:
+      - { name: title, label: Titolo, widget: string }
+      - { name: nav_title, label: Titolo breve nel menu, widget: string, required: false }
+      - { name: draft, label: Bozza (non pubblicata), widget: boolean, default: false, required: false }
+      - { name: kind, label: Tipologia, widget: string, required: false, hint: "Es. Festival, Group exhibition. Usata nel CV." }
+      - { name: venue, label: Luogo (spazio), widget: string, required: false, hint: "Es. Linea" }
+      - { name: location, label: Città e paese, widget: string, required: false, hint: "Es. Milan, Italy" }
+      - { name: date_start, label: Data di inizio, widget: datetime, type: date, picker_utc: true, required: false }
+      - { name: date_end, label: Data di fine, widget: datetime, type: date, picker_utc: true, required: false }
+      - { name: date_label, label: Data in forma libera, widget: string, required: false, hint: "Facoltativo, sostituisce le date: es. Summer 2024." }
+      - name: artworks
+        label: Opere esposte
+        widget: relation
+        collection: artworks
+        value_field: "{{slug}}"
+        display_fields: [title]
+        search_fields: [title]
+        multiple: true
+        required: false
+      - name: links
+        label: Link (sito, articoli, stampa)
+        widget: list
+        required: false
+        fields:
+          - { name: label, label: Testo, widget: string }
+          - { name: url, label: Indirizzo, widget: string }
+      - name: images
+        label: Immagini
+        widget: list
+        required: false
+        fields:
+          - { name: image, label: Immagine, widget: image }
+          - { name: caption, label: Didascalia, widget: string, required: false }
+      - { name: hide_from_cv, label: Non mostrare nel CV, widget: boolean, default: false, required: false }
+      - { name: body, label: Descrizione, widget: markdown, required: false }
+
+  # -------------------------------------------------------
+  - name: lab
+    label: Lab
+    label_singular: Lab project
+    description: Progetti hardware, software e di ricerca non artistici.
+    folder: lab
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{title}}"
+    summary: "{{title}} ({{year}})"
+    sortable_fields: [title, year]
+    fields:
+      - { name: title, label: Titolo, widget: string }
+      - { name: nav_title, label: Titolo breve nel menu, widget: string, required: false }
+      - { name: draft, label: Bozza (non pubblicata), widget: boolean, default: false, required: false }
+      - { name: kind, label: Tipo, widget: string, required: false, hint: "Es. Hardware, Software, Research" }
+      - { name: year, label: Anno, widget: number, value_type: int, required: false }
+      - { name: license, label: Licenza, widget: string, required: false }
+      - { name: collaborators, label: Con (collaboratori), widget: list, required: false }
+      - name: links
+        label: Link (codice, documentazione)
+        widget: list
+        required: false
+        fields:
+          - { name: label, label: Testo, widget: string }
+          - { name: url, label: Indirizzo, widget: string }
+      - name: embeds
+        label: Video (codice di incorporamento)
+        widget: list
+        required: false
+        fields:
+          - { name: code, label: Codice, widget: text }
+      - name: images
+        label: Immagini
+        widget: list
+        required: false
+        fields:
+          - { name: image, label: Immagine, widget: image }
+          - { name: caption, label: Didascalia, widget: string, required: false }
+      - { name: body, label: Descrizione, widget: markdown, required: false }
+
+  # -------------------------------------------------------
+  - name: library
+    label: Library
+    label_singular: Library category
+    description: Ogni voce è una categoria (Books, Music, Films…) con il suo elenco.
+    folder: library
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Nome della categoria, widget: string }
+      - { name: order, label: Posizione nel menu, widget: number, value_type: int, required: false }
+      - name: sort
+        label: Ordinamento
+        widget: select
+        default: alphabetical
+        required: false
+        options:
+          - { label: Alfabetico per autore, value: alphabetical }
+          - { label: Come inserito, value: manual }
+      - name: entries
+        label: Voci
+        widget: list
+        summary: "{{fields.author}}. {{fields.year}}. {{fields.title}}"
+        required: false
+        fields:
+          - { name: author, label: "Autore (Cognome, Nome)", widget: string, required: false }
+          - { name: year, label: Anno, widget: string, required: false }
+          - { name: title, label: Titolo, widget: string }
+          - { name: publisher, label: "Editore / etichetta / casa di produzione", widget: string, required: false }
+          - { name: url, label: Link, widget: string, required: false }
+          - { name: note, label: Nota, widget: string, required: false }
+      - { name: body, label: Testo introduttivo, widget: markdown, required: false }
+
+  # -------------------------------------------------------
+  - name: pages
+    label: Pages
+    description: Homepage, pagine di sezione e CV.
+    files:
+      - name: home
+        label: Homepage (bio e contatti)
+        file: index.md
+        fields:
+          - { name: title, label: Titolo, widget: string }
+          - name: contacts
+            label: Contatti
+            widget: list
+            fields:
+              - { name: label, label: Etichetta, widget: string, hint: "Es. E-mail" }
+              - { name: text, label: Testo visibile, widget: string }
+              - { name: url, label: Link, widget: string, required: false, hint: "Per l'e-mail: mailto:indirizzo" }
+          - { name: body, label: Bio, widget: markdown }
+
+      - name: cv
+        label: CV
+        file: _data/cv.yml
+        fields:
+          - { name: title, label: Titolo, widget: string }
+          - { name: nav_title, label: Nome nel menu, widget: string }
+          - { name: order, label: Posizione nel menu, widget: number, value_type: int }
+          - { name: download_label, label: Testo del link al PDF, widget: string }
+          - { name: pdf, label: PDF caricato a mano (facoltativo), widget: file, required: false, hint: "Se vuoto, il PDF viene generato automaticamente da questa pagina." }
+          - name: sections
+            label: Sezioni
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Titolo della sezione, widget: string }
+              - name: auto
+                label: Contenuto automatico
+                widget: select
+                default: none
+                options:
+                  - { label: Nessuno, value: none }
+                  - { label: Elenco degli Events, value: events }
+              - name: entries
+                label: Voci
+                widget: list
+                required: false
+                summary: "{{fields.text}}"
+                fields:
+                  - { name: text, label: Testo, widget: string, hint: "Per il corsivo: *testo*" }
+
+      - name: artworks_page
+        label: "Sezione: Artworks"
+        file: artworks.md
+        fields: &section_fields
+          - { name: title, label: Nome nel menu, widget: string }
+          - { name: order, label: Posizione nel menu, widget: number, value_type: int }
+          - { name: body, label: Testo della pagina di sezione, widget: markdown, required: false }
+      - { name: events_page, label: "Sezione: Events", file: events.md, fields: *section_fields }
+      - { name: lab_page, label: "Sezione: Lab", file: lab.md, fields: *section_fields }
+      - { name: library_page, label: "Sezione: Library", file: library.md, fields: *section_fields }
