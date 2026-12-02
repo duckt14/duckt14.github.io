@@ -77,7 +77,28 @@ sections:
   - type: teaching
     title: Teaching
     show_in: both
-    entries: []
+    entries:
+      - start: "2025"
+        end: "2026"
+        role: Subject expert (Cultore della materia)
+        course: Applicazioni digitali per le arti visive
+        instructor: Vanessa Vozzo
+        institution: Albertina Academy of Fine Arts
+        city: Turin
+      - start: "2024"
+        end: "2025"
+        role: Subject expert (Cultore della materia)
+        course: Applicazioni digitali per le arti visive
+        instructor: Vanessa Vozzo
+        institution: Albertina Academy of Fine Arts
+        city: Turin
+      - start: "2024"
+        end: "2025"
+        role: Subject expert (Cultore della materia)
+        course: Net Art
+        instructor: Vanessa Vozzo
+        institution: Albertina Academy of Fine Arts
+        city: Turin
 
   - type: collaborations
     title: Research collaborations
