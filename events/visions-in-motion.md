@@ -2,7 +2,9 @@
 title: Visions in Motion
 kind: Group Exhibition
 venue: Recontemporary Foundation
-location: Cape Town, South Africa
+city: Cape Town
+country: South Africa
+year: 2025
 date_start: 2025-02-18
 date_end: 2025-02-23
 artworks:

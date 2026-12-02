@@ -2,7 +2,9 @@
 title: Spring Rolls
 kind: Festival
 venue: Lavanderia a Vapore
-location: Collegno, Italy
+city: Collegno
+country: Italy
+year: 2024
 date_start: 2024-04-26
 date_end: 2024-04-28
 artworks:

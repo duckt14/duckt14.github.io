@@ -84,10 +84,8 @@ end
 
 -- "26–28 September 2025", "26 April – 3 May 2024", "17 May 2026"
 local function format_dates(meta)
-  local label = str(meta.date_label)
-  if label ~= "" then return label end
   local a, b = parse_date(meta.date_start), parse_date(meta.date_end)
-  if not a then return "" end
+  if not a then return str(meta.year) end
   local function full(x)
     if not x.m then return tostring(x.y) end
     if not x.d then return MONTHS[x.m] .. " " .. x.y end
@@ -104,14 +102,14 @@ local function format_dates(meta)
 end
 
 local function event_year(meta)
+  local y = tonumber(str(meta.year))
+  if y then return y end
   local d = parse_date(meta.date_start)
-  if d then return d.y end
-  local y = str(meta.date_label):match("(%d%d%d%d)")
-  return y and tonumber(y) or nil
+  return d and d.y or nil
 end
 
--- Number used to order events (most recent first). When only a free
--- "date_label" such as "Summer 2024" is given, its year is used.
+-- Number used to order events (most recent first). When only the year
+-- is known, the event is placed at the start of that year.
 local function sort_key_date(meta)
   local d = parse_date(meta.date_start)
   if not d then
@@ -391,7 +389,7 @@ end
 
 local function where(meta)
   local parts = {}
-  for _, k in ipairs({ "venue", "location" }) do
+  for _, k in ipairs({ "venue", "city", "country" }) do
     local s = str(meta[k])
     if s ~= "" then parts[#parts + 1] = s end
   end
@@ -438,6 +436,16 @@ local function artwork_page(meta, body)
     end
   end
   if #shown > 0 then info:insert(block_list("Exhibited at", shown)) end
+
+  local cols = {}
+  for _, c in ipairs(list(meta.collections)) do
+    local parts = {}
+    for _, k in ipairs({ "name", "city", "country" }) do
+      if str(c[k]) ~= "" then parts[#parts + 1] = str(c[k]) end
+    end
+    if #parts > 0 then cols[#cols + 1] = pandoc.Inlines(table.concat(parts, ", ")) end
+  end
+  if #cols > 0 then info:insert(block_list(#cols == 1 and "Collection" or "Collections", cols)) end
 
   local lks = links_items(meta.links)
   if #lks > 0 then info:insert(block_list("Links", lks)) end
@@ -561,44 +569,171 @@ local function library_page(meta, body)
   return out
 end
 
--- Automatic "Exhibitions" entries built from the events.
--- Returns a list of { period = "2025", inlines = ... }.
+-- ---------- CV: one formatting rule per type of section ----------
+--
+-- Every entry of a section is written with the same pattern, so the
+-- whole CV reads uniformly. Each function returns
+--   { period = "2020–2023", inlines = <formatted line>, details = ... }
+
+local function txt(s) return pandoc.Inlines(s) end
+
+local function joined(parts, sep)
+  local inl = pandoc.Inlines({})
+  local first = true
+  for _, p in ipairs(parts) do
+    if p and #p > 0 then
+      if not first then inl:extend(txt(sep or ", ")) end
+      inl:extend(p)
+      first = false
+    end
+  end
+  return inl
+end
+
+local function field(v) local x = str(v); return x ~= "" and meta_inlines(v) or nil end
+local function quoted(v) local x = str(v); return x ~= "" and txt("“" .. x .. "”") or nil end
+local function italic(v) local x = str(v); return x ~= "" and pandoc.Inlines({ pandoc.Emph(meta_inlines(v)) }) or nil end
+
+local function period_of(e)
+  local a, b = str(e.start), str(e["end"])
+  if a == "" then return b end
+  if b == "" or b == a then return a end
+  return a .. "–" .. b
+end
+
+local function finish(inl)
+  local last = stringify(inl)
+  if not last:match("[%.%?!]$") then inl:insert(pandoc.Str(".")) end
+  return inl
+end
+
+-- keeps the non-empty parts, in order (a table literal with empty
+-- values has "holes", so ipairs alone would stop at the first one)
+local function cleanpart(t)
+  local keys = {}
+  for k in pairs(t) do if type(k) == "number" then keys[#keys + 1] = k end end
+  table.sort(keys)
+  local out = {}
+  for _, k in ipairs(keys) do out[#out + 1] = t[k] end
+  return out
+end
+
+local FORMAT = {}
+
+-- Degree, Institution, City.
+FORMAT.education = function(e)
+  return { period = period_of(e), details = e.details,
+    inlines = finish(joined(cleanpart({ field(e.degree), field(e.institution), field(e.city) }))) }
+end
+
+-- Role, “Course”, Prof. Name, Institution, City.
+FORMAT.teaching = function(e)
+  local prof = str(e.instructor) ~= "" and txt("Prof. " .. str(e.instructor)) or nil
+  return { period = period_of(e), details = e.details,
+    inlines = finish(joined(cleanpart({ field(e.role), quoted(e.course), prof, field(e.institution), field(e.city) }))) }
+end
+
+-- Role, “Project”, Organization, City, Country.
+FORMAT.collaborations = function(e)
+  local org = field(e.organization)
+  if org and str(e.url) ~= "" then
+    local lk = pandoc.Link(org, str(e.url)); lk.attributes.target = "_blank"; lk.attributes.rel = "noopener"
+    org = pandoc.Inlines({ lk })
+  end
+  return { period = period_of(e), details = e.details,
+    inlines = finish(joined(cleanpart({ field(e.role), quoted(e.project), org, field(e.city), field(e.country) }))) }
+end
+
+-- Kind, “Title”, Organizer, City.
+FORMAT.conferences = function(e)
+  return { period = str(e.year), details = e.details,
+    inlines = finish(joined(cleanpart({ field(e.kind), quoted(e.title), field(e.organizer), field(e.city) }))) }
+end
+
+-- Author. Year. “Title.” *Container*, vol. X, no. Y, pp. Z. Publisher, City.
+FORMAT.publications = function(e)
+  local inl = pandoc.Inlines({})
+  local function sentence(x)
+    if not x or #x == 0 then return end
+    if #inl > 0 then inl:insert(pandoc.Space()) end
+    inl:extend(x)
+    if not stringify(x):match("[%.%?!”]$") then inl:insert(pandoc.Str(".")) end
+  end
+  sentence(field(e.author))
+  sentence(field(e.year))
+  if str(e.title) ~= "" then sentence(txt("“" .. str(e.title):gsub("[%.]$", "") .. ".”")) end
+  local cont = cleanpart({ italic(e.container),
+    str(e.volume) ~= "" and txt("vol. " .. str(e.volume)) or nil,
+    str(e.issue) ~= "" and txt("no. " .. str(e.issue)) or nil,
+    str(e.pages) ~= "" and txt("pp. " .. str(e.pages)) or nil })
+  if #cont > 0 then sentence(joined(cont)) end
+  local pub = cleanpart({ field(e.publisher), field(e.city) })
+  if #pub > 0 then sentence(joined(pub)) end
+  if str(e.url) ~= "" then
+    local lk = pandoc.Link(txt(str(e.url)), str(e.url)); lk.attributes.target = "_blank"
+    inl:insert(pandoc.Space()); inl:insert(lk)
+  end
+  return { period = "", inlines = inl, details = e.details }
+end
+
+-- **Label:** text.
+FORMAT.skills = function(e)
+  local inl = pandoc.Inlines({})
+  if str(e.label) ~= "" then
+    inl:insert(pandoc.Strong(txt(str(e.label) .. ":")))
+    inl:insert(pandoc.Space())
+  end
+  inl:extend(meta_inlines(e.text))
+  return { period = "", inlines = finish(inl), details = e.details }
+end
+
+-- Kind, “Title”, Venue, City, Country – *Work*, kind; *Work*, kind.
 local function exhibitions_from_events()
   local out = {}
   for _, e in ipairs(sorted_events()) do
-    if not truthy(e.meta.hide_from_cv) then
-      local y = event_year(e.meta)
-      local inl
-      if str(e.meta.cv_text) ~= "" then
-        inl = meta_inlines(e.meta.cv_text)
-      else
-        inl = pandoc.Inlines({})
-        local head = {}
-        if str(e.meta.kind) ~= "" then head[#head + 1] = str(e.meta.kind) end
-        head[#head + 1] = "“" .. str(e.meta.title) .. "”"
-        local w = where(e.meta)
-        if w ~= "" then head[#head + 1] = w end
-        inl:extend(pandoc.Inlines(table.concat(head, ", ")))
-        local works = {}
-        for _, s in ipairs(strings(e.meta.artworks)) do
-          local a = find("artworks", s)
-          if a then works[#works + 1] = { title = str(a.meta.title), kind = str(a.meta.kind) } end
-        end
-        for _, w2 in ipairs(list(e.meta.other_works)) do
-          if str(w2.title) ~= "" then works[#works + 1] = { title = str(w2.title), kind = str(w2.kind) } end
-        end
-        for i, w2 in ipairs(works) do
-          inl:extend(pandoc.Inlines(i == 1 and " – " or "; "))
-          inl:insert(pandoc.Emph(pandoc.Inlines(w2.title)))
-          if w2.kind ~= "" then inl:extend(pandoc.Inlines(", " .. w2.kind)) end
-        end
-        inl:insert(pandoc.Str("."))
+    local m = e.meta
+    local complete = true
+    for _, f in ipairs({ "title", "kind", "city", "country" }) do
+      if str(m[f]) == "" then complete = false end
+    end
+    if not event_year(m) then complete = false end
+    -- incomplete events stay out of the CV until all fields are filled in
+    if complete and not truthy(m.hide_from_cv) then
+      local inl = joined(cleanpart({ field(m.kind), quoted(m.title), field(m.venue), field(m.city), field(m.country) }))
+      local works = {}
+      for _, s in ipairs(strings(m.artworks)) do
+        local a = find("artworks", s)
+        if a then works[#works + 1] = { title = a.meta.title, kind = a.meta.kind } end
       end
-      out[#out + 1] = { period = y and tostring(y) or "", inlines = inl }
+      for _, w in ipairs(list(m.other_works)) do
+        if str(w.title) ~= "" then works[#works + 1] = { title = w.title, kind = w.kind } end
+      end
+      for i, w in ipairs(works) do
+        inl:extend(txt(i == 1 and " – " or "; "))
+        inl:extend(joined(cleanpart({ italic(w.title), field(w.kind) })))
+      end
+      local y = event_year(m)
+      out[#out + 1] = { period = y and tostring(y) or "", inlines = finish(inl) }
     end
   end
   return out
 end
+
+-- *Title*, kind, year. Collection, City, Country.
+local function collections_from_artworks()
+  local out = {}
+  for _, a in ipairs(sorted_artworks()) do
+    for _, c in ipairs(list(a.meta.collections)) do
+      local inl = finish(joined(cleanpart({ italic(a.meta.title), field(a.meta.kind), field(a.meta.year) })))
+      inl:insert(pandoc.Space())
+      inl:extend(finish(joined(cleanpart({ field(c.name), field(c.city), field(c.country) }))))
+      out[#out + 1] = { period = "", inlines = inl }
+    end
+  end
+  return out
+end
+
+local AUTO = { exhibitions = exhibitions_from_events, collections = collections_from_artworks }
 
 -- Where a CV section or entry is shown: "both" (default), "web" or "pdf"
 local function shown_in(v, is_html)
@@ -611,21 +746,20 @@ end
 local function cv_sections(meta, is_html)
   local out = {}
   for _, sec in ipairs(list(meta.sections)) do
+    local kind = str(sec.type)
     if shown_in(sec.show_in, is_html) then
       local entries = {}
-      if str(sec.auto) == "events" then entries = exhibitions_from_events() end
-      for _, e in ipairs(list(sec.entries)) do
-        if type(e) == "table" and e.text ~= nil then
+      if AUTO[kind] then
+        entries = AUTO[kind]()
+      elseif FORMAT[kind] then
+        for _, e in ipairs(list(sec.entries)) do
           if not (is_html and truthy(e.pdf_only)) then
-            local inl = meta_inlines(e.text)
-            if #inl > 0 then
-              entries[#entries + 1] = { period = str(e.period), inlines = inl, details = e.details }
-            end
+            local r = FORMAT[kind](e)
+            if #r.inlines > 0 then entries[#entries + 1] = r end
           end
-        else
-          local inl = meta_inlines(e)
-          if #inl > 0 then entries[#entries + 1] = { period = "", inlines = inl } end
         end
+      else
+        io.stderr:write("[site] CV: unknown section type '" .. kind .. "'\n")
       end
       if #entries > 0 then out[#out + 1] = { title = str(sec.title), entries = entries } end
     end
@@ -687,7 +821,7 @@ local function cv_typst(meta)
 
   -- sections
   for _, sec in ipairs(cv_sections(meta, false)) do
-    add('#block(above: 2.2em, below: 0.9em, breakable: false)[#text(weight: "bold", size: 11.5pt)[' .. ty_str(sec.title) .. ']]')
+    add('#block(above: 2.2em, below: 0.9em, sticky: true)[#text(weight: "bold", size: 11.5pt)[' .. ty_str(sec.title) .. ']]')
     local cells = {}
     local last_period = nil
     for _, e in ipairs(sec.entries) do
@@ -804,6 +938,38 @@ local function nav_html(site_title, mode, current_href)
 end
 
 ---------------------------------------------------------------------------
+-- Required fields: incomplete pages are listed while the site is built
+---------------------------------------------------------------------------
+
+local REQUIRED = {
+  artworks = { "title", "year", "kind", "materials" },
+  events = { "title", "kind", "city", "country", "year" },
+  lab = { "title", "kind", "year" },
+}
+
+local function check_required(kind, meta, body)
+  if truthy(meta.draft) then return end
+  local missing = {}
+  for _, f in ipairs(REQUIRED[kind] or {}) do
+    if str(meta[f]) == "" then missing[#missing + 1] = f end
+  end
+  if (kind == "artworks" or kind == "lab") and #body == 0 then missing[#missing + 1] = "description" end
+  if kind == "events" and #strings(meta.artworks) == 0 and #list(meta.other_works) == 0 then
+    missing[#missing + 1] = "artworks or other_works"
+  end
+  if kind == "library" then
+    for i, e in ipairs(list(meta.entries)) do
+      for _, f in ipairs({ "author", "year", "title", "publisher" }) do
+        if str(e[f]) == "" then missing[#missing + 1] = "entry " .. i .. ": " .. f end
+      end
+    end
+  end
+  if #missing > 0 then
+    io.stderr:write("[site] INCOMPLETE " .. INPUT .. " — missing: " .. table.concat(missing, ", ") .. "\n")
+  end
+end
+
+---------------------------------------------------------------------------
 -- Main
 ---------------------------------------------------------------------------
 
@@ -827,6 +993,7 @@ function Pandoc(doc)
   end
 
   local body = doc.blocks
+  if quarto.doc.is_format("html") then check_required(kind, meta, body) end
   local content
   if kind == "artworks" then content = artwork_page(meta, body)
   elseif kind == "events" then content = event_page(meta, body)

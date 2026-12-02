@@ -140,7 +140,6 @@ strong, b { font-weight: 600; }
     z-index: 10;
     padding: 10px var(--pad-x);
     background: var(--paper);
-    border-bottom: 1px solid #e6e6e6;
     transform: translateY(-105%);
     transition: transform 0.22s ease;
   }

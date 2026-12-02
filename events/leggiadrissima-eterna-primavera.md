@@ -1,6 +1,8 @@
 ---
 title: Leggiadrissima Eterna Primavera
-location: Civiasco, Vercelli, Italy
+city: Civiasco
+country: Italy
+year: 2026
 date_start: 2026-05-17
 artworks:
   - kiwi-supply

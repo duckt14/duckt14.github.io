@@ -2,7 +2,9 @@
 title: XIX Giornata del Contemporaneo
 kind: Group Exhibition
 venue: Italian Institute of Culture, Recontemporary Foundation
-location: Madrid, Spain
+city: Madrid
+country: Spain
+year: 2023
 date_start: 2023-10-06
 date_end: 2023-10-21
 artworks:

@@ -1,6 +1,7 @@
 ---
 title: L'Orto che cura
-location: Collegno, Italy
+city: Collegno
+country: Italy
 artworks:
   - symbiotic-concert
 images:

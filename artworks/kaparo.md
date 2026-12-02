@@ -8,6 +8,10 @@ materials:
   - software simulation
   - soundscape
   - screens
+collections:
+  - name: Private Collection of Stefano Pisci
+    city: Cape Town
+    country: South Africa
 images:
   - image: /images/kaparo/kaparo-1.webp
   - image: /images/kaparo/kaparo-2.webp

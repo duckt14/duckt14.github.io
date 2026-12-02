@@ -33,6 +33,16 @@ GitHub Actions lo genera e lo pubblica a ogni push sul branch `main`.
 | `_filters/site.lua` | Motore che costruisce le pagine e i collegamenti automatici |
 | `assets/site.css` | Grafica |
 
+## Campi obbligatori e uniformità
+
+Ogni tipo di scheda ha campi obbligatori: il pannello non salva una scheda incompleta.
+Quando il sito viene generato (`quarto render` o `quarto preview`), le schede incomplete già esistenti sono elencate nel terminale con la riga `[site] INCOMPLETE …`.
+Un evento incompleto resta visibile sul sito, ma non entra nel CV finché non è completo.
+
+Le sezioni del CV hanno un **tipo** (Formazione, Attività didattica, Collaborazioni di ricerca, Conferenze, Pubblicazioni, Competenze, Mostre, Collezioni).
+Il tipo decide i campi di ogni voce e lo schema con cui la voce viene scritta, così tutte le voci di una sezione si leggono allo stesso modo.
+Mostre e Collezioni si compilano da sole, dagli Events e dagli Artworks.
+
 ## Collegamenti automatici
 
 - Nella scheda di un **evento** scegli le opere esposte: la voce *Exhibited at* della scheda dell'opera si compila da sola.

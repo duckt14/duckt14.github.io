@@ -2,7 +2,9 @@
 title: Milano Music Week
 kind: Festival
 venue: Linea
-location: Milan, Italy
+city: Milan
+country: Italy
+year: 2024
 date_start: 2024-11-19
 date_end: 2024-11-24
 artworks:

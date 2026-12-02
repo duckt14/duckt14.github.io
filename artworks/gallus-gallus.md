@@ -11,6 +11,10 @@ materials:
   - surveillance camera
   - artificial intelligence
   - monitors
+collections:
+  - name: Interspecies Library
+    city: New York City
+    country: United States of America
 images:
   - image: /images/gallus_gallus/gallus_0.webp
   - image: /images/gallus_gallus/gallus_1.webp
