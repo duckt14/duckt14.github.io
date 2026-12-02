@@ -2,7 +2,7 @@
 title: Gallus gallus. Diary of 10 Nights in August
 nav_title: Gallus gallus
 year: 2024
-kind: artist's book and installation
+kind: video installation and artbook
 collaborators:
   - Lorenzo Peluffo
 materials:

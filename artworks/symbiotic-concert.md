@@ -1,7 +1,7 @@
 ---
 title: Symbiotic Concert
 year: 2024
-kind: installation
+kind: sound art installation
 collaborators:
   - Lorenzo Peluffo
 materials:

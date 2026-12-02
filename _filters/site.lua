@@ -467,6 +467,11 @@ local function event_page(meta, body)
     local a = find("artworks", s)
     if a then arts[#arts + 1] = { link(str(a.meta.title), a.href) } end
   end
+  -- works without their own page (e.g. workshops, early pieces)
+  for _, w in ipairs(list(meta.other_works)) do
+    local t = str(w.title)
+    if t ~= "" then arts[#arts + 1] = pandoc.Inlines(t) end
+  end
   if #arts > 0 then
     info:insert(block_list(#arts == 1 and "Artwork exhibited" or "Artworks exhibited", arts))
   end
@@ -556,72 +561,187 @@ local function library_page(meta, body)
   return out
 end
 
--- Automatic "Exhibitions" entries built from the events
+-- Automatic "Exhibitions" entries built from the events.
+-- Returns a list of { period = "2025", inlines = ... }.
 local function exhibitions_from_events()
   local out = {}
   for _, e in ipairs(sorted_events()) do
     if not truthy(e.meta.hide_from_cv) then
-      local inl = pandoc.Inlines({})
       local y = event_year(e.meta)
-      if y then inl:extend(pandoc.Inlines("(" .. y .. ")")) end
-      local kind = str(e.meta.kind)
-      local head = {}
-      if kind ~= "" then head[#head + 1] = kind end
-      head[#head + 1] = "“" .. str(e.meta.title) .. "”"
-      local w = where(e.meta)
-      if w ~= "" then head[#head + 1] = w end
-      if #inl > 0 then inl:insert(pandoc.Space()) end
-      inl:extend(pandoc.Inlines(table.concat(head, ", ")))
-      local arts = {}
-      for _, s in ipairs(strings(e.meta.artworks)) do
-        local a = find("artworks", s)
-        if a then
-          local t = str(a.meta.title)
-          if str(a.meta.kind) ~= "" then t = t .. ", " .. str(a.meta.kind) end
-          arts[#arts + 1] = t
-        end
-      end
-      if #arts > 0 then
-        inl:extend(pandoc.Inlines(" – " .. table.concat(arts, "; ") .. "."))
+      local inl
+      if str(e.meta.cv_text) ~= "" then
+        inl = meta_inlines(e.meta.cv_text)
       else
+        inl = pandoc.Inlines({})
+        local head = {}
+        if str(e.meta.kind) ~= "" then head[#head + 1] = str(e.meta.kind) end
+        head[#head + 1] = "“" .. str(e.meta.title) .. "”"
+        local w = where(e.meta)
+        if w ~= "" then head[#head + 1] = w end
+        inl:extend(pandoc.Inlines(table.concat(head, ", ")))
+        local works = {}
+        for _, s in ipairs(strings(e.meta.artworks)) do
+          local a = find("artworks", s)
+          if a then works[#works + 1] = { title = str(a.meta.title), kind = str(a.meta.kind) } end
+        end
+        for _, w2 in ipairs(list(e.meta.other_works)) do
+          if str(w2.title) ~= "" then works[#works + 1] = { title = str(w2.title), kind = str(w2.kind) } end
+        end
+        for i, w2 in ipairs(works) do
+          inl:extend(pandoc.Inlines(i == 1 and " – " or "; "))
+          inl:insert(pandoc.Emph(pandoc.Inlines(w2.title)))
+          if w2.kind ~= "" then inl:extend(pandoc.Inlines(", " .. w2.kind)) end
+        end
         inl:insert(pandoc.Str("."))
       end
-      out[#out + 1] = inl
+      out[#out + 1] = { period = y and tostring(y) or "", inlines = inl }
     end
   end
   return out
 end
 
+-- Where a CV section or entry is shown: "both" (default), "web" or "pdf"
+local function shown_in(v, is_html)
+  local w = str(v)
+  if w == "" or w == "both" then return true end
+  if is_html then return w == "web" end
+  return w == "pdf"
+end
+
+local function cv_sections(meta, is_html)
+  local out = {}
+  for _, sec in ipairs(list(meta.sections)) do
+    if shown_in(sec.show_in, is_html) then
+      local entries = {}
+      if str(sec.auto) == "events" then entries = exhibitions_from_events() end
+      for _, e in ipairs(list(sec.entries)) do
+        if type(e) == "table" and e.text ~= nil then
+          if not (is_html and truthy(e.pdf_only)) then
+            local inl = meta_inlines(e.text)
+            if #inl > 0 then
+              entries[#entries + 1] = { period = str(e.period), inlines = inl, details = e.details }
+            end
+          end
+        else
+          local inl = meta_inlines(e)
+          if #inl > 0 then entries[#entries + 1] = { period = "", inlines = inl } end
+        end
+      end
+      if #entries > 0 then out[#out + 1] = { title = str(sec.title), entries = entries } end
+    end
+  end
+  return out
+end
+
+-- ---------- PDF (Typst) ----------
+
+local function ty(inlines)
+  local t = pandoc.write(pandoc.Pandoc({ pandoc.Plain(inlines) }), "typst")
+  return trim(t)
+end
+
+-- multi-line text: each line on its own line
+local function ty_lines(v)
+  if v == nil then return "" end
+  local inl = meta_inlines(v):walk({ SoftBreak = function() return pandoc.LineBreak() end })
+  return ty(inl)
+end
+
+local function ty_str(s)
+  return ty(pandoc.Inlines(s))
+end
+
+local function ty_path(p)
+  p = str(p):gsub("^/", "")
+  return '"' .. p:gsub('"', '\\"') .. '"'
+end
+
+local function cv_typst(meta)
+  local h = meta.pdf_header or {}
+  local t = {}
+  local function add(x) t[#t + 1] = x end
+
+  -- header: name, subtitle, personal details | photo
+  local left = {}
+  left[#left + 1] = '#text(size: 17pt, weight: "bold")[' .. ty_str(str(h.name) ~= "" and str(h.name) or "Enrico Turletti") .. ']'
+  if str(h.subtitle) ~= "" then
+    left[#left + 1] = '#v(0.15em)#text(size: 11pt)[' .. ty_str(str(h.subtitle)) .. ']'
+  end
+  local rows = {}
+  for _, d in ipairs(list(h.details)) do
+    if str(d.value) ~= "" then
+      rows[#rows + 1] = '[#emph[' .. ty_str(str(d.label)) .. ']], [' .. ty(meta_inlines(d.value)) .. ']'
+    end
+  end
+  if #rows > 0 then
+    left[#left + 1] = '#v(1.1em)#grid(columns: (auto, 1fr), column-gutter: 1em, row-gutter: 0.55em, '
+      .. table.concat(rows, ", ") .. ')'
+  end
+  local photo = str(h.photo)
+  if photo ~= "" then
+    add('#grid(columns: (1fr, 3.6cm), column-gutter: 1cm, [' .. table.concat(left, "\n") ..
+      '], [#image(' .. ty_path(photo) .. ', width: 100%)])')
+  else
+    add(table.concat(left, "\n"))
+  end
+
+  -- sections
+  for _, sec in ipairs(cv_sections(meta, false)) do
+    add('#block(above: 2.2em, below: 0.9em, breakable: false)[#text(weight: "bold", size: 11.5pt)[' .. ty_str(sec.title) .. ']]')
+    local cells = {}
+    local last_period = nil
+    for _, e in ipairs(sec.entries) do
+      local per = e.period
+      -- in the exhibitions list the year is written once per group
+      if per ~= "" and per == last_period and str(e.details) == "" and #per == 4 then per = "" else last_period = e.period end
+      local body = ty(e.inlines)
+      if e.details and str(e.details) ~= "" then
+        body = body .. ' \\\n#text(fill: luma(70))[' .. ty_lines(e.details) .. ']'
+      end
+      cells[#cells + 1] = '[' .. ty_str(per) .. '], [' .. body .. ']'
+    end
+    add('#grid(columns: (2.3cm, 1fr), column-gutter: 0.4cm, row-gutter: 0.85em, ' .. table.concat(cells, ",\n") .. ')')
+  end
+
+  -- footer: declaration, place and date, signature
+  local f = meta.pdf_footer or {}
+  local foot = {}
+  if str(f.declaration) ~= "" then foot[#foot + 1] = '#text(size: 9pt)[' .. ty(meta_inlines(f.declaration)) .. ']' end
+  local date = str(f.date)
+  if date == "" then date = os.date("%d/%m/%Y") end
+  local place = str(f.place)
+  if place ~= "" or str(f.declaration) ~= "" then
+    foot[#foot + 1] = '#v(0.6em)#text(size: 9pt)[' .. ty_str((place ~= "" and (place .. ", ") or "") .. date) .. ']'
+  end
+  if str(f.signature) ~= "" then
+    foot[#foot + 1] = '#v(0.4em)#align(right)[#image(' .. ty_path(f.signature) .. ', width: 4.5cm)]'
+  end
+  if #foot > 0 then add('#v(2.6em)\n#block(breakable: false)[' .. table.concat(foot, "\n") .. ']') end
+
+  return pandoc.Blocks({ pandoc.RawBlock("typst", table.concat(t, "\n\n")) })
+end
+
+-- ---------- Web page ----------
+
 local function cv_page(meta, body, is_html)
+  if not is_html then return cv_typst(meta) end
   local out = pandoc.Blocks({})
   out:extend(body)
-  for _, sec in ipairs(list(meta.sections)) do
-    local title = str(sec.title)
-    local entries = {}
-    if str(sec.auto) == "events" then
-      entries = exhibitions_from_events()
+  for _, sec in ipairs(cv_sections(meta, true)) do
+    local items = {}
+    for _, e in ipairs(sec.entries) do
+      local inl = pandoc.Inlines({})
+      if e.period ~= "" then inl:extend(pandoc.Inlines("(" .. e.period .. ") ")) end
+      inl:extend(e.inlines)
+      items[#items + 1] = inl
     end
-    for _, e in ipairs(list(sec.entries)) do
-      local v = (type(e) == "table" and e.text) or e
-      local inl = meta_inlines(v)
-      if #inl > 0 then entries[#entries + 1] = inl end
-    end
-    if #entries > 0 then
-      if is_html then
-        out:insert(block_list(title, entries))
-      else
-        out:insert(pandoc.Header(2, pandoc.Inlines(title)))
-        for _, inl in ipairs(entries) do out:insert(pandoc.Para(inl)) end
-      end
-    end
+    out:insert(block_list(sec.title, items))
   end
-  if is_html then
-    local pdf = str(meta.pdf)
-    local href = pdf ~= "" and url(pdf) or "cv.pdf"
-    local lk = pandoc.Link(pandoc.Inlines(str(meta.download_label) ~= "" and str(meta.download_label) or "Download full CV"), href)
-    lk.attributes.download = ""
-    out:insert(pandoc.Para({ lk }))
-  end
+  local pdf = str(meta.pdf)
+  local href = pdf ~= "" and url(pdf) or "cv.pdf"
+  local lk = pandoc.Link(pandoc.Inlines(str(meta.download_label) ~= "" and str(meta.download_label) or "Download full CV"), href)
+  lk.attributes.download = ""
+  out:insert(pandoc.Para({ lk }))
   return out
 end
 
@@ -719,8 +839,8 @@ function Pandoc(doc)
   if not is_html then
     -- PDF version (CV): name as title, page name as subtitle
     if kind == "cv" then
-      doc.meta.subtitle = pandoc.Inlines(str(meta.title))
-      doc.meta.title = pandoc.Inlines(site_title)
+      doc.meta.title = nil
+      doc.meta.subtitle = nil
     end
     doc.blocks = content
     return doc
@@ -734,7 +854,13 @@ function Pandoc(doc)
   local current = (kind == "cv") and "cv.html" or INPUT:gsub("%.q?md$", ".html")
   local nav = pandoc.RawBlock("html",
     '<nav class="site-nav" aria-label="Site navigation">\n' .. nav_html(site_title, mode, current) .. '\n</nav>')
+  local bar = pandoc.RawBlock("html",
+    '<div class="mobile-bar" aria-hidden="true">\n' ..
+    '<a class="site-title" href="' .. ROOT .. 'index.html">' .. esc(site_title) .. '</a>\n' ..
+    '<button type="button" class="to-top" aria-label="Back to top">&uarr;</button>\n</div>\n' ..
+    '<script src="' .. ROOT .. 'assets/site.js" defer></script>')
   doc.blocks = pandoc.Blocks({
+    bar,
     pandoc.Div({ nav, pandoc.Div(content, { class = "site-content" }) }, { class = "site site-" .. kind })
   })
   return doc

@@ -119,6 +119,10 @@ strong, b { font-weight: 600; }
 .bibliography p { margin: 0; }
 .bibliography .note { color: var(--muted); }
 
+/* ---------- Bar shown on small screens while scrolling ---------- */
+
+.mobile-bar { display: none; }
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 800px) {
@@ -126,6 +130,36 @@ strong, b { font-weight: 600; }
   .site { display: block; padding: var(--pad-top) var(--pad-x) 64px; }
   .site-nav { position: static; padding: 0; margin-bottom: calc(var(--line) * 1.6); }
   .site-content { max-width: none; }
+
+  .mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 10;
+    padding: 10px var(--pad-x);
+    background: var(--paper);
+    border-bottom: 1px solid #e6e6e6;
+    transform: translateY(-105%);
+    transition: transform 0.22s ease;
+  }
+  .mobile-bar.visible { transform: none; }
+  .mobile-bar .to-top {
+    appearance: none;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    min-width: 44px;
+    min-height: 44px;
+    margin-right: -12px;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 800px) and (prefers-reduced-motion: reduce) {
+  .mobile-bar { transition: none; }
 }
 
 @media print {

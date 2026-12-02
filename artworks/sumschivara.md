@@ -1,7 +1,7 @@
 ---
-title: Sumschivara
+title: Suṁschivāra
 year: 2025
-kind: audiovisual and interactive installation
+kind: multisensorial installation
 materials:
   - audiovisual
   - wearable devices
@@ -12,7 +12,7 @@ images:
   - image: /images/sumschivara/sumschivara-4.webp
 ---
 
-Sumschivara explores the boundary between life and death through an audiovisual and interactive installation that tells the story of the metamorphosis of a dead sumac inhabited by the fungus Schizophyllum commune.
+Suṁschivāra explores the boundary between life and death through an audiovisual and interactive installation that tells the story of the metamorphosis of a dead sumac inhabited by the fungus Schizophyllum commune.
 
 Visitors take part in a two-phase ritual: first, the initiation, with a drink made from the fruits and fungi of the sumac; then, the immersion, through headphones and wearable devices that allow them to enter the body of the plant.
 

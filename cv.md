@@ -9,10 +9,11 @@ format:
   typst:
     papersize: a4
     margin:
-      x: 2.2cm
-      y: 2.2cm
+      x: 2cm
+      y: 2cm
     mainfont: Liberation Sans
-    fontsize: 10.5pt
+    fontsize: 9.5pt
+    page-numbering: "1 / 1"
     font-paths:
       - assets/fonts
     output-file: cv.pdf

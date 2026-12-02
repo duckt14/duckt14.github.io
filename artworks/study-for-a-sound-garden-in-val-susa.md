@@ -1,7 +1,7 @@
 ---
 title: Study for a Sound Garden in Val Susa
 year: 2024
-kind: sound installation
+kind: sound art installation
 collaborators:
   - Lorenzo Peluffo
 materials:

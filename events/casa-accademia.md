@@ -1,5 +1,7 @@
 ---
-title: Pastis
+title: Casa Accademia
+kind: Solo Exhibition
+venue: Pastis, Albertina Academy
 location: Turin, Italy
 date_start: 2024-06-20
 artworks:

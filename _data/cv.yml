@@ -3,20 +3,97 @@ nav_title: CV
 order: 5
 download_label: Download full CV
 pdf: ""
+
+# ---- Only in the PDF ------------------------------------------------
+pdf_header:
+  name: Enrico Turletti
+  subtitle: Curriculum vitae et studiorum
+  photo: /images/cv/enrico-turletti.webp
+  details:
+    - label: Born
+      value: ""
+    - label: Email
+      value: enricoturletti@gmail.com
+    - label: Phone
+      value: ""
+    - label: Address
+      value: ""
+    - label: Website
+      value: enricoturletti.com
+
+pdf_footer:
+  declaration: I hereby give my consent to the processing of my personal data for recruitment and selection purposes.
+  place: Rivalta di Torino
+  date: ""
+  signature: ""
+
+# ---- Sections (show_in: both / web / pdf) ----------------------------
 sections:
   - title: Education
+    show_in: both
     auto: none
     entries:
-      - text: MA in New Technologies for the Arts, Albertina Academy of Fine Arts, Turin (2023)
-      - text: BA in Performing Arts, University of Turin, Turin (2020)
+      - period: 2020–2023
+        text: MA in New Technologies for the Arts, Albertina Academy of Fine Arts, Turin
+        details: |
+          Thesis: “ECOPHYLLa. A Space for the Multispecies Meeting”
+          Thesis supervisor: Vanessa Vozzo
+          Score: 110/110 cum laude
+      - period: 2017–2020
+        text: BA in Performing Arts, University of Turin, Turin
+      - period: "2017"
+        text: Secondary school diploma in IT and Telecommunications, I.I.S. Amaldi-Sraffa
+        pdf_only: true
+
+  - title: Participation in conferences, seminars, training courses
+    show_in: pdf
+    auto: none
+    entries:
+      - period: "2023"
+        text: Participation in the seminar and knowledge exchange on the XR live streaming research related to the “PRESENCE” project
+        details: |
+          *Polytechnic University of Turin*
+          May 2023, Turin
+      - period: "2022"
+        text: Participation in the series of online conferences “aai International Conference on Art (AI) 2022”
+        details: |
+          *Tongji University*
+          May 2022, Online
+      - period: "2022"
+        text: Production laboratory by “Officine Sintetiche X”
+        details: |
+          *University of Turin, Polytechnic University of Turin*
+          February 2022, Turin
+      - period: "2020"
+        text: Participation in the series of conferences and online workshops of the event “NODE20 Second Nature”
+        details: |
+          *The Node Institute*
+          October 2020, Online
+
   - title: Exhibitions
+    show_in: both
     auto: events
     entries: []
-  - title: Collection
+
+  - title: Collections
+    show_in: both
     auto: none
     entries:
+      - text: "*KA//PA//RO*, audiovisual installation, 2025. Private Collection of Stefano Pisci, Cape Town, South Africa."
       - text: "*Gallus gallus. Diary of 10 Nights in August*, artbook, 2024. Interspecies Library, New York City (NY), United States of America."
+
   - title: Publications
+    show_in: both
     auto: none
     entries:
       - text: Turletti, Enrico. 2026. "Per un'economia clorofilliana, ecologica e solidale". *R-Esistenze*, vol. 5, pp. XX–XX.
+
+  - title: Additional skills
+    show_in: pdf
+    auto: none
+    entries:
+      - text: "**Media & Artistic Research:** multisensorial installations (sound, video, vibration, light); ecoacoustic, biosemiotic and theroliguistic research involving plants, fungi (*Schizophyllum commune*) and chickens (*Gallus gallus domesticus*)."
+      - text: "**Programming & Data Analysis:** Python, Arduino (C++), Pure Data. Experience in data analysis, machine learning, generative systems, and audiovisual interaction."
+      - text: "**Open-Source Systems & Automation:** daily use of Linux-based environments (Debian / Fedora). Creation of automated workflows and custom configurations to support audiovisual installations and live performance setups."
+      - text: "**Electronic Prototyping:** design and assembly of custom circuits for artistic instruments and sensing systems. Experience with microcontrollers, analog/digital sensors, and hardware-software integration."
+      - text: "**Languages:** Italian (native), English (working proficiency – B2)."

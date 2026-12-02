@@ -1,7 +1,7 @@
 ---
-title: Mi prendo cura di me
-kind: Group exhibition
-venue: Istituto Italiano di Cultura
+title: XIX Giornata del Contemporaneo
+kind: Group Exhibition
+venue: Italian Institute of Culture, Recontemporary Foundation
 location: Madrid, Spain
 date_start: 2023-10-06
 date_end: 2023-10-21
@@ -16,4 +16,4 @@ links:
     url: https://recontemporary.com/mostre/mostra-collettiva-mi-prendo-cura-di-me/
 ---
 
-Group exhibition curated by Recontemporary, Turin.
+Group exhibition *Mi prendo cura di me*, curated by Recontemporary, Turin.

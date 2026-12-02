@@ -1,7 +1,7 @@
 ---
 title: Short Concert for Houseplants
 year: 2023
-kind: sound installation
+kind: sound art installation
 collaborators:
   - Fortuna De Nardo
   - Eugenio Nicolella

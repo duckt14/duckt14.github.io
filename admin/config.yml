@@ -13,6 +13,19 @@ backend:
 media_folder: images/uploads
 public_folder: /images/uploads
 
+# Ogni immagine JPG/PNG caricata dal pannello viene convertita in WebP
+# (qualità 85, lato lungo massimo 2400 px) prima di essere salvata.
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2400
+          height: 2400
+
 site_url: https://enricoturletti.com
 display_url: https://enricoturletti.com
 
@@ -106,6 +119,14 @@ collections:
         search_fields: [title]
         multiple: true
         required: false
+      - name: other_works
+        label: Altri lavori esposti (senza scheda)
+        widget: list
+        required: false
+        hint: "Per lavori che non hanno una pagina Artwork, es. un workshop."
+        fields:
+          - { name: title, label: Titolo, widget: string }
+          - { name: kind, label: Tipologia, widget: string, required: false }
       - name: links
         label: Link (sito, articoli, stampa)
         widget: list
@@ -121,6 +142,7 @@ collections:
           - { name: image, label: Immagine, widget: image }
           - { name: caption, label: Didascalia, widget: string, required: false }
       - { name: hide_from_cv, label: Non mostrare nel CV, widget: boolean, default: false, required: false }
+      - { name: cv_text, label: Riga del CV scritta a mano, widget: string, required: false, hint: "Facoltativo: sostituisce la riga generata automaticamente nel CV. Corsivo: *testo*" }
       - { name: body, label: Descrizione, widget: markdown, required: false }
 
   # -------------------------------------------------------
@@ -229,12 +251,46 @@ collections:
           - { name: order, label: Posizione nel menu, widget: number, value_type: int }
           - { name: download_label, label: Testo del link al PDF, widget: string }
           - { name: pdf, label: PDF caricato a mano (facoltativo), widget: file, required: false, hint: "Se vuoto, il PDF viene generato automaticamente da questa pagina." }
+          - name: pdf_header
+            label: Intestazione del PDF (non compare sul sito)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: name, label: Nome, widget: string }
+              - { name: subtitle, label: Sottotitolo, widget: string, required: false }
+              - { name: photo, label: Fotografia, widget: image, required: false }
+              - name: details
+                label: Dati personali
+                widget: list
+                required: false
+                summary: "{{fields.label}}: {{fields.value}}"
+                hint: "Le righe con il valore vuoto non vengono stampate."
+                fields:
+                  - { name: label, label: Etichetta, widget: string, hint: "Es. Born, Phone, Address" }
+                  - { name: value, label: Valore, widget: string, required: false }
+          - name: pdf_footer
+            label: Chiusura del PDF (non compare sul sito)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: declaration, label: Dichiarazione, widget: text, required: false }
+              - { name: place, label: Luogo, widget: string, required: false }
+              - { name: date, label: Data, widget: string, required: false, hint: "Se vuota, viene usata la data in cui il sito viene generato." }
+              - { name: signature, label: Firma (immagine), widget: image, required: false }
           - name: sections
             label: Sezioni
             widget: list
-            summary: "{{fields.title}}"
+            summary: "{{fields.title}} ({{fields.show_in}})"
             fields:
               - { name: title, label: Titolo della sezione, widget: string }
+              - name: show_in
+                label: Dove compare
+                widget: select
+                default: both
+                options:
+                  - { label: Sito e PDF, value: both }
+                  - { label: Solo sito, value: web }
+                  - { label: Solo PDF, value: pdf }
               - name: auto
                 label: Contenuto automatico
                 widget: select
@@ -246,9 +302,12 @@ collections:
                 label: Voci
                 widget: list
                 required: false
-                summary: "{{fields.text}}"
+                summary: "{{fields.period}} {{fields.text}}"
                 fields:
-                  - { name: text, label: Testo, widget: string, hint: "Per il corsivo: *testo*" }
+                  - { name: period, label: Periodo, widget: string, required: false, hint: "Es. 2020–2023. Nel PDF va nella colonna di sinistra." }
+                  - { name: text, label: Testo, widget: string, hint: "Corsivo: *testo* — grassetto: **testo**" }
+                  - { name: details, label: Dettagli (solo PDF), widget: text, required: false, hint: "Una informazione per riga." }
+                  - { name: pdf_only, label: Solo nel PDF, widget: boolean, default: false, required: false }
 
       - name: artworks_page
         label: "Sezione: Artworks"
