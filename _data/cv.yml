@@ -1,0 +1,146 @@
+title: Curriculum Vitae
+nav_title: CV
+order: 5
+download_label: Download full CV
+pdf: ""
+
+# ---- Only in the PDF ------------------------------------------------
+pdf_header:
+  name: Enrico Turletti
+  subtitle: Curriculum vitae et studiorum
+  photo: /images/cv/enrico-turletti.webp
+  details:
+    - label: Born
+      value: ""
+    - label: Email
+      value: enricoturletti@gmail.com
+    - label: Phone
+      value: ""
+    - label: Address
+      value: ""
+    - label: Website
+      value: enricoturletti.com
+
+pdf_footer:
+  declaration: I hereby give my consent to the processing of my personal data for recruitment and selection purposes.
+  place: Rivalta di Torino
+  date: ""
+  signature: ""
+
+# ---- Sections ------------------------------------------------------
+# type decides the fields of every entry and how it is written;
+# show_in: both / web / pdf
+sections:
+  - type: education
+    title: Education
+    show_in: both
+    entries:
+      - start: "2020"
+        end: "2023"
+        degree: MA in New Technologies for the Arts
+        institution: Albertina Academy of Fine Arts
+        city: Turin
+        details: |
+          Thesis: “ECOPHYLLa. A Space for the Multispecies Meeting”
+          Thesis supervisor: Vanessa Vozzo
+          Score: 110/110 cum laude
+      - start: "2017"
+        end: "2020"
+        degree: BA in Performing Arts
+        institution: University of Turin
+        city: Turin
+      - start: "2017"
+        degree: Secondary school diploma in IT and Telecommunications
+        institution: I.I.S. Amaldi-Sraffa
+        city: Orbassano
+        pdf_only: true
+
+  - type: exhibitions
+    title: Exhibitions
+    show_in: both
+
+  - type: collections
+    title: Collections
+    show_in: both
+
+  - type: publications
+    title: Publications
+    show_in: both
+    entries:
+      - author: Turletti, Enrico
+        year: "2026"
+        title: Per un’economia clorofilliana, ecologica e solidale
+        container: R-Esistenze
+        volume: "5"
+        pages: XX–XX
+
+  - type: teaching
+    title: Teaching
+    show_in: both
+    entries:
+      - start: "2025"
+        end: "2026"
+        role: Subject expert (Cultore della materia)
+        course: Applicazioni digitali per le arti visive
+        instructor: Vanessa Vozzo
+        institution: Albertina Academy of Fine Arts
+        city: Turin
+      - start: "2024"
+        end: "2025"
+        role: Subject expert (Cultore della materia)
+        course: Applicazioni digitali per le arti visive
+        instructor: Vanessa Vozzo
+        institution: Albertina Academy of Fine Arts
+        city: Turin
+      - start: "2024"
+        end: "2025"
+        role: Subject expert (Cultore della materia)
+        course: Net Art
+        instructor: Vanessa Vozzo
+        institution: Albertina Academy of Fine Arts
+        city: Turin
+
+  - type: collaborations
+    title: Research collaborations
+    show_in: both
+    entries: []
+
+  - type: conferences
+    title: Conferences, seminars and workshops
+    show_in: pdf
+    entries:
+      - year: "2023"
+        kind: Seminar and knowledge exchange
+        title: XR live streaming research, PRESENCE project
+        organizer: Polytechnic University of Turin
+        city: Turin
+      - year: "2022"
+        kind: Online conference series
+        title: aai International Conference on Art (AI) 2022
+        organizer: Tongji University
+        city: Online
+      - year: "2022"
+        kind: Production laboratory
+        title: Officine Sintetiche X
+        organizer: University of Turin, Polytechnic University of Turin
+        city: Turin
+      - year: "2020"
+        kind: Online conferences and workshops
+        title: NODE20 Second Nature
+        organizer: The Node Institute
+        city: Online
+
+  - type: skills
+    title: Additional skills
+    show_in: pdf
+    entries:
+      - label: Media & Artistic Research
+        text: multisensorial installations (sound, video, vibration, light); ecoacoustic, biosemiotic and theroliguistic research involving plants, fungi (*Schizophyllum commune*) and chickens (*Gallus gallus domesticus*)
+      - label: Programming & Data Analysis
+        text: Python, Arduino (C++), Pure Data. Experience in data analysis, machine learning, generative systems, and audiovisual interaction
+      - label: Open-Source Systems & Automation
+        text: daily use of Linux-based environments (Debian / Fedora). Creation of automated workflows and custom configurations to support audiovisual installations and live performance setups
+      - label: Electronic Prototyping
+        text: design and assembly of custom circuits for artistic instruments and sensing systems. Experience with microcontrollers, analog/digital sensors, and hardware-software integration
+      - label: Languages
+        text: Italian (native), English (working proficiency – B2)

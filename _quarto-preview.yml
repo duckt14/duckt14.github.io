@@ -1,0 +1,4 @@
+# Preview profile: shows the pages marked as "draft" too.
+# Use it locally with:   quarto preview --profile preview
+website:
+  draft-mode: visible

@@ -1,0 +1,51 @@
+# Builds the site with Quarto and publishes it on GitHub Pages
+# every time something is pushed to the "main" branch.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:   # also lets you start it by hand from the "Actions" tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v7
+
+      - name: Install Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.12.3
+
+      - name: Build the site (web pages + CV PDF)
+        run: quarto render
+
+      - name: Prepare Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload the built site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v5
