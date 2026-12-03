@@ -1,6 +1,6 @@
 ---
-title: Wintergarden
-nav_title: ''
+title: Wintergarden. Rassegna di musiche per l'inverno
+nav_title: Wintergarden
 draft: false
 kind: Festival
 venue: ''
