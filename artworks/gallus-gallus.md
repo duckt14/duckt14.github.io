@@ -1,6 +1,7 @@
 ---
 title: Gallus gallus. Diary of 10 Nights in August
 nav_title: Gallus gallus
+draft: false
 year: 2024
 kind: video installation and artbook
 collaborators:
@@ -11,23 +12,27 @@ materials:
   - surveillance camera
   - artificial intelligence
   - monitors
+tools: []
+embeds: []
+links: []
+images:
+  - image: /images/gallus_gallus/gallus_0.webp
+    caption: ''
+  - image: /images/gallus_gallus/gallus_1.webp
+    caption: ''
+  - image: /images/gallus_gallus/gallus_2.webp
+    caption: ''
+  - image: /images/gallus_gallus/gallus_3.webp
+    caption: ''
 collections:
   - name: Interspecies Library
     city: New York City
     country: United States of America
-images:
-  - image: /images/gallus_gallus/gallus_0.webp
-  - image: /images/gallus_gallus/gallus_1.webp
-  - image: /images/gallus_gallus/gallus_2.webp
-  - image: /images/gallus_gallus/gallus_3.webp
+order: null
 ---
 
-The project unfolds as an experiment in speculative narrative, intertwining technology, bioacoustics, and futurology.
+Gallus gallus. Diary of 10 Nights in August questions how meaning emerges when humans attempt to interpret the expressions of another species, blurring the boundaries between observation, translation and imagination.
 
-In August 2024, we recorded the sounds emitted by two red hens, Monica and Samantha, over ten consecutive nights using a portable recorder and a surveillance camera. The recordings were analyzed to identify the different types of sounds produced during sleep, tracing the sequence and tonal variations, with the aim of creating a ten-night diary.
+Developed from ten nights of bioacoustic recordings, the project analyses the sleep vocalisations of two red hens through a custom-built artificial intelligence system that generates speculative dream interpretations. The installation brings together an artist's book, video documentation and visualisations of this interpretative process.
 
-This process led to the development of an artificial intelligence capable of delivering a revelation each morning to the human living alongside the hens. This AI functions as a digital oracle: it processes the hens' nighttime sounds and, like a modern-day dream interpreter, transforms their memory into a narrative of the future, shared with the human.
-
-The installation featured a book narrating the project and illustrating the ten-night diary, along with two monitors displaying footage from the surveillance camera and a visual representation of the artificial intelligence at work.
-
-The book is part of the [Interspecies Library](https://interspecieslibrary.com/), New York City, NY, USA.
+Instead of claiming access to an animal's inner world, the work reflects on the human desire to find patterns and narratives in non-human forms of expression, opening a space where scientific observation and speculative imagination coexist.
