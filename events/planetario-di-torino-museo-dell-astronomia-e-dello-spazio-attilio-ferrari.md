@@ -9,7 +9,8 @@ country: Italy
 year: 2026
 date_start: 2026-11-21
 date_end: 2026-11-22
-artworks: []
+artworks:
+  - paysage-cosmique
 other_works: []
 links: []
 images: []
