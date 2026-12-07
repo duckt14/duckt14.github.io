@@ -6,8 +6,7 @@ city: Turin
 country: Italy
 year: 2024
 date_start: 2024-06-20
-artworks:
-  - immortal-nature
+artworks: []
 ---
 
 Project made with Mariapaola Infuso and Vanessa V(ozzo).

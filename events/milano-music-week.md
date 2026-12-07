@@ -7,8 +7,7 @@ country: Italy
 year: 2024
 date_start: 2024-11-19
 date_end: 2024-11-24
-artworks:
-  - holobiont
+artworks: []
 links:
   - label: Milano Music Week
     url: https://www.milanomusicweek.it/
