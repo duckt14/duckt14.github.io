@@ -9,7 +9,8 @@ country: Italy
 year: 2026
 date_start: 2026-11-07
 date_end: 2026-11-07
-artworks: []
+artworks:
+  - asilo
 other_works: []
 links: []
 images: []
