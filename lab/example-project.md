@@ -3,7 +3,7 @@ title: Example project
 draft: true
 kind: Hardware
 year: 2026
-license: CERN-OHL-S-2.0
+license_name: CERN-OHL-S-2.0
 links:
   - label: Source code and documentation
     url: https://github.com/duckt14

@@ -26,7 +26,6 @@ images:
   - image: /images/short_concert_for_houseplants/ET-Short_concert_for_houseplants_3-Madrid_2023.webp
     caption: ''
 collections: []
-order: null
 ---
 
 _Short Concert for Houseplants_ brings human and plant activity into a shared musical environment, exploring listening as a way of establishing relationships with other forms of life. The installation uses custom-built sensors to record the bioelectrical activity of houseplants and translate its variations into musical parameters such as pitch, rhythm and timbre. Human performers interact with these continuously evolving signals, creating a composition that develops through the reciprocal influence of biological activity and digital sound synthesis.

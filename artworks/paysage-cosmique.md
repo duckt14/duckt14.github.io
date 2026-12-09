@@ -12,7 +12,6 @@ embeds: []
 links: []
 images: []
 collections: []
-order: null
 ---
 
 _Paysage cosmique_ is a generative audiovisual work that explores the hidden dimensions of space and the possibility of a landscape composed of multiple universes, each with its own geometry, energy and physical laws. Based on the Bousso–Polchinski model, developed within the framework of string theory, the work translates the mathematical description of these possible universes into sound and light. A generative system simulates transitions between universes, following a journey through different configurations of the landscape. A microtonal digital organ and a continuously evolving visual environment give perceptible form to the underlying calculations, creating an audiovisual experience in which every sound and image derives from the same mathematical model.

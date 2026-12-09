@@ -21,7 +21,6 @@ images:
   - image: /images/sumschivara/sumschivara-4.webp
     caption: ''
 collections: []
-order: null
 ---
 
 _Suṁschivāra_ explores the ecological processes that continue after the death of a tree, focusing on decomposition as a transformation through which new forms of life emerge. The project follows the relationship between a dead sumac tree (_Rhus typhina_), the fungus _Schizophyllum commune_ and the environmental conditions surrounding them. Through a combination of long-term observation, electrophysiological monitoring and custom-built wearable devices, the work translates otherwise imperceptible processes into an experience involving sound and haptic vibration.

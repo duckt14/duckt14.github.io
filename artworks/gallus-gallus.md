@@ -28,7 +28,6 @@ collections:
   - name: Interspecies Library
     city: New York City
     country: United States of America
-order: null
 ---
 
 _Gallus gallus. Diary of 10 Nights in August_ explores the boundaries between observation, interpretation and imagination when humans attempt to make sense of the expressions of another species. The project is based on ten nights of bioacoustic recordings documenting the sleep vocalisations of two red hens, Monica and Samantha. Through a custom-built artificial intelligence system, these recordings are analysed and used to generate speculative interpretations of their dreams. The work brings together an artist's book, video documentation and visualisations, reflecting on how meaning is constructed when approaching forms of expression beyond human language.

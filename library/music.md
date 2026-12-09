@@ -1,6 +1,6 @@
 ---
 title: Music
-order: 2
+position: 2
 entries:
   - author: Eno, Brian
     year: 1978

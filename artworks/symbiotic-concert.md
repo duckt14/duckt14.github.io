@@ -26,7 +26,6 @@ images:
   - image: /images/symbiotic_concert_orto/ET-Symbiotic_Concert-Orto-3.webp
     caption: ''
 collections: []
-order: null
 ---
 
 _Symbiotic Concert_ explores the possibility of artistic creation emerging from the reciprocal interactions between humans, plants and computational systems. The installation brings together different forms of life and technological processes within a shared musical environment, approaching creativity as a collective process rather than the expression of a single author.

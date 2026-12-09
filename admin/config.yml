@@ -26,6 +26,11 @@ media_libraries:
           width: 2400
           height: 2400
 
+# I campi facoltativi lasciati vuoti non vengono scritti nei file
+# (evita valori "null" che Quarto rifiuta)
+output:
+  omit_empty_optional_fields: true
+
 site_url: https://enricoturletti.com
 display_url: https://enricoturletti.com
 
@@ -94,7 +99,7 @@ collections:
           - { name: name, label: Nome della collezione, widget: string }
           - { name: city, label: Città, widget: string }
           - { name: country, label: Paese, widget: string }
-      - { name: order, label: Ordine manuale, widget: number, value_type: int, required: false, hint: "Lascia vuoto: le opere sono ordinate per anno. Un numero più alto porta l'opera più in alto." }
+      - { name: position, label: Ordine manuale, widget: number, value_type: int, required: false, hint: "Lascia vuoto: le opere sono ordinate per anno. Un numero più alto porta l'opera più in alto." }
       - { name: body, label: Descrizione, widget: markdown }
 
   # -------------------------------------------------------
@@ -178,7 +183,7 @@ collections:
         widget: select
         options: [Hardware, Software, Hardware and software, Research]
       - { name: year, label: Anno, widget: number, value_type: int }
-      - { name: license, label: Licenza, widget: string, required: false }
+      - { name: license_name, label: Licenza, widget: string, required: false }
       - { name: collaborators, label: Con (collaboratori), widget: list, required: false }
       - name: links
         label: Link (codice, documentazione)
@@ -212,10 +217,10 @@ collections:
     format: frontmatter
     create: true
     slug: "{{title}}"
-    sortable_fields: [order, title]
+    sortable_fields: [position, title]
     fields:
       - { name: title, label: Nome della categoria, widget: string }
-      - { name: order, label: Posizione nel menu, widget: number, value_type: int, required: false }
+      - { name: position, label: Posizione nel menu, widget: number, value_type: int, required: false }
       - name: sort
         label: Ordinamento
         widget: select
@@ -263,7 +268,7 @@ collections:
         fields:
           - { name: title, label: Titolo, widget: string }
           - { name: nav_title, label: Nome nel menu, widget: string }
-          - { name: order, label: Posizione nel menu, widget: number, value_type: int }
+          - { name: position, label: Posizione nel menu, widget: number, value_type: int }
           - { name: download_label, label: Testo del link al PDF, widget: string }
           - { name: pdf, label: PDF caricato a mano (facoltativo), widget: file, required: false, hint: "Se vuoto, il PDF viene generato automaticamente da questa pagina." }
           - name: pdf_header
@@ -453,7 +458,7 @@ collections:
         file: artworks.md
         fields: &section_fields
           - { name: title, label: Nome nel menu, widget: string }
-          - { name: order, label: Posizione nel menu, widget: number, value_type: int }
+          - { name: position, label: Posizione nel menu, widget: number, value_type: int }
           - { name: body, label: Testo della pagina di sezione, widget: markdown, required: false }
       - { name: events_page, label: "Sezione: Events", file: events.md, fields: *section_fields }
       - { name: lab_page, label: "Sezione: Lab", file: lab.md, fields: *section_fields }

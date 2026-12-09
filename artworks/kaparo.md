@@ -25,7 +25,6 @@ collections:
   - name: Private Collection of Stefano Pisci
     city: Cape Town
     country: South Africa
-order: null
 ---
 
 _KA//PA//RO_ explores the chemical exchanges through which plants continuously interact with one another and their surrounding environment. The installation focuses on volatile organic compounds (VOCs) and develops a speculative model of the exchanges between a transplanted juniper and the garden of a historic villa. These simulated interactions generate evolving visualisations and a sound environment, combining sonification and field recordings to explore the relationships that shape a shared ecosystem.

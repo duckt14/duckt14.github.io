@@ -205,7 +205,7 @@ local function sorted_artworks()
     end
   end
   table.sort(arts, function(x, y)
-    local ox, oy = tonumber(str(x.meta.order)) or 0, tonumber(str(y.meta.order)) or 0
+    local ox, oy = tonumber(str(x.meta.position)) or 0, tonumber(str(y.meta.position)) or 0
     if ox ~= oy then return ox > oy end
     local yx, yy = tonumber(str(x.meta.year)) or 0, tonumber(str(y.meta.year)) or 0
     if yx ~= yy then return yx > yy end
@@ -240,7 +240,7 @@ end
 
 local function by_order(items)
   table.sort(items, function(x, y)
-    local a, b = tonumber(str(x.meta.order)) or 99, tonumber(str(y.meta.order)) or 99
+    local a, b = tonumber(str(x.meta.position)) or 99, tonumber(str(y.meta.position)) or 99
     if a ~= b then return a < b end
     return str(x.meta.title) < str(y.meta.title)
   end)
@@ -271,7 +271,7 @@ local function main_sections()
     local doc = pandoc.read("---\n" .. fh:read("a") .. "\n---\n", "markdown")
     fh:close()
     local m = doc.meta
-    out[#out + 1] = { meta = { title = m.nav_title or "CV", order = m.order or 99 },
+    out[#out + 1] = { meta = { title = m.nav_title or "CV", position = m.position or 99 },
       href = "cv.html", key = "cv" }
   end
   return by_order(out)
@@ -496,7 +496,7 @@ local function lab_page(meta, body)
   out:extend(embeds_blocks(meta.embeds))
   local info = pandoc.Blocks({})
   local simple = {}
-  for _, f in ipairs({ { "kind", "Type" }, { "year", "Year" }, { "license", "License" } }) do
+  for _, f in ipairs({ { "kind", "Type" }, { "year", "Year" }, { "license_name", "License" } }) do
     local s = str(meta[f[1]])
     if s ~= "" then simple[#simple + 1] = line(f[2], pandoc.Inlines(s)) end
   end
@@ -1028,7 +1028,10 @@ function Pandoc(doc)
     '<script src="' .. ROOT .. 'assets/site.js" defer></script>')
   doc.blocks = pandoc.Blocks({
     bar,
-    pandoc.Div({ nav, pandoc.Div(content, { class = "site-content" }) }, { class = "site site-" .. kind })
+    pandoc.Div({
+      nav,
+      pandoc.Div({ pandoc.Div(content, { class = "site-content" }) }, { class = "site-main" }),
+    }, { class = "site site-" .. kind })
   })
   return doc
 end

@@ -1,6 +1,6 @@
 ---
 title: Books
-order: 1
+position: 1
 entries:
   - author: Bourriaud, Nicolas
     year: 2010

@@ -23,7 +23,6 @@ images:
   - image: /images/kiwi_supply/kiwi_supply-4.webp
     caption: ''
 collections: []
-order: null
 ---
 
 _Kiwi Supply_ explores how a landscape can extend beyond its physical boundaries, allowing the experience of a living place to reach another location through listening. The installation connects two kiwi plants (_Actinidia chinensis_) growing in the community gardens of Civiasco to the Church of San Rocco through a live shortwave radio transmission. Their electrophysiological activity continuously drives a generative sound environment within the church, bringing the biological rhythms of the plants into a distant acoustic space.

@@ -1,4 +1,4 @@
 ---
 title: Artworks
-order: 1
+position: 1
 ---
