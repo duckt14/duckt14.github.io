@@ -5,26 +5,27 @@ draft: false
 year: 2024
 kind: sound art installation
 collaborators:
-  - Lorenzo Peluffo
+- Lorenzo Peluffo
 materials:
-  - plants
-  - body diagnostic and environmental sensors
-  - neural networks
-  - real-time generative music
+- plants
+- body diagnostic and environmental sensors
+- neural networks
+- real-time generative music
 tools: []
-embeds:
-  - code: '<div style="border-radius: 8px; overflow: hidden;"><iframe width="100%" height="315" src="https://www.youtube.com/embed/Fvlh-bCybjI?si=_9DZ_I-EvEI_KBR7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
-  - code: <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1804250223&color=%23002b36&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+media:
+- type: youtube
+  url: https://www.youtube.com/watch?v=Fvlh-bCybjI
+- type: image
+  image: /images/symbiotic_concert_orto/ET-Symbiotic_Concert-Orto-1.webp
+- type: image
+  image: /images/symbiotic_concert_orto/ET-Symbiotic_Concert-Orto-2.webp
+- type: image
+  image: /images/symbiotic_concert_orto/ET-Symbiotic_Concert-Orto-4.webp
+- type: image
+  image: /images/symbiotic_concert_orto/ET-Symbiotic_Concert-Orto-3.webp
+- type: soundcloud
+  url: https://api.soundcloud.com/tracks/1804250223
 links: []
-images:
-  - image: /images/symbiotic_concert_orto/ET-Symbiotic_Concert-Orto-1.webp
-    caption: ''
-  - image: /images/symbiotic_concert_orto/ET-Symbiotic_Concert-Orto-2.webp
-    caption: ''
-  - image: /images/symbiotic_concert_orto/ET-Symbiotic_Concert-Orto-4.webp
-    caption: ''
-  - image: /images/symbiotic_concert_orto/ET-Symbiotic_Concert-Orto-3.webp
-    caption: ''
 collections: []
 ---
 

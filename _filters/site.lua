@@ -83,22 +83,25 @@ local function parse_date(s)
 end
 
 -- "26–28 September 2025", "26 April – 3 May 2024", "17 May 2026"
+-- Dates written the way an instrument would log them, year first:
+--   2026.05.17          one day
+--   2025.09.26–28       same month
+--   2024.04.26–05.03    same year
+--   2025.12.30–2026.01.02
+--   2024                only the year is known
 local function format_dates(meta)
   local a, b = parse_date(meta.date_start), parse_date(meta.date_end)
   if not a then return str(meta.year) end
+  local function two(n) return string.format("%02d", n) end
   local function full(x)
     if not x.m then return tostring(x.y) end
-    if not x.d then return MONTHS[x.m] .. " " .. x.y end
-    return x.d .. " " .. MONTHS[x.m] .. " " .. x.y
+    if not x.d then return x.y .. "." .. two(x.m) end
+    return x.y .. "." .. two(x.m) .. "." .. two(x.d)
   end
   if not b or (b.y == a.y and b.m == a.m and b.d == a.d) then return full(a) end
-  if a.d and b.d and a.y == b.y and a.m == b.m then
-    return a.d .. "–" .. b.d .. " " .. MONTHS[a.m] .. " " .. a.y
-  end
-  if a.d and b.d and a.y == b.y then
-    return a.d .. " " .. MONTHS[a.m] .. " – " .. b.d .. " " .. MONTHS[b.m] .. " " .. a.y
-  end
-  return full(a) .. " – " .. full(b)
+  if a.d and b.d and a.y == b.y and a.m == b.m then return full(a) .. "–" .. two(b.d) end
+  if a.d and b.d and a.y == b.y then return full(a) .. "–" .. two(b.m) .. "." .. two(b.d) end
+  return full(a) .. "–" .. full(b)
 end
 
 local function event_year(meta)
@@ -361,6 +364,74 @@ local function images_blocks(v, title)
   return pandoc.Blocks({ pandoc.Div(out, { class = "images" }) })
 end
 
+-- ---------- Media list (artworks): images, videos, audio in a chosen order ----------
+
+local function urlencode(u)
+  local r = u:gsub("[^%w%-%._~]", function(c) return string.format("%%%02X", string.byte(c)) end)
+  return r
+end
+
+local function youtube_id(u)
+  return u:match("youtu%.be/([%w_%-]+)") or u:match("[?&]v=([%w_%-]+)")
+      or u:match("/embed/([%w_%-]+)") or u:match("/shorts/([%w_%-]+)") or u:match("/live/([%w_%-]+)")
+end
+
+local function iframe(src, attrs, title)
+  return '<iframe src="' .. esc(src) .. '" title="' .. esc(title) .. '" loading="lazy" ' .. attrs .. '></iframe>'
+end
+
+local function media_item(m, title)
+  local kind = str(m.type)
+  local cap = m.caption and meta_inlines(m.caption) or pandoc.Inlines({})
+  local inner
+  if kind == "image" then
+    local src = str(m.image)
+    if src == "" then return nil end
+    local im = pandoc.Image(pandoc.Inlines(#cap > 0 and stringify(cap) or title), url(src))
+    im.attributes.loading = "lazy"
+    inner = pandoc.Plain({ im })
+  elseif kind == "youtube" then
+    local id = youtube_id(str(m.url))
+    if not id then io.stderr:write("[site] " .. INPUT .. ": YouTube link not recognised: " .. str(m.url) .. "\n"); return nil end
+    inner = pandoc.RawBlock("html", iframe("https://www.youtube-nocookie.com/embed/" .. id .. "?rel=0",
+      'class="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen', title))
+  elseif kind == "soundcloud" then
+    local u = str(m.url)
+    if u == "" then return nil end
+    local set = u:match("/sets/") ~= nil
+    local src = "https://w.soundcloud.com/player/?url=" .. urlencode(u) ..
+      "&color=%23000000&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"
+    inner = pandoc.RawBlock("html", iframe(src, 'class="audio" height="' .. (set and 360 or 166) .. '" allow="autoplay"', title))
+  elseif kind == "bandcamp" then
+    -- the embed code is HTML: read it back as written, not as plain text
+    local code = pandoc.write(pandoc.Pandoc(meta_blocks(m.code)), "html")
+    local src = code:match('src="(https://bandcamp%.com/EmbeddedPlayer/[^"]+)"')
+    if not src then io.stderr:write("[site] " .. INPUT .. ": Bandcamp code not recognised\n"); return nil end
+    src = src:gsub("bgcol=%x+", "bgcol=ffffff"):gsub("linkcol=%x+", "linkcol=000000")
+    local h = tonumber(code:match("height:%s*(%d+)px") or code:match('height="(%d+)"') or "120")
+    inner = pandoc.RawBlock("html", iframe(src, 'class="audio" height="' .. h .. '" seamless', title))
+  elseif kind == "embed" then
+    local b = meta_blocks(m.code)
+    if #b == 0 then return nil end
+    inner = pandoc.Div(b)
+  else
+    return nil
+  end
+  local fig = { inner }
+  if #cap > 0 then fig[#fig + 1] = pandoc.Div({ pandoc.Plain(cap) }, { class = "caption" }) end
+  return pandoc.Div(fig, { class = "figure media-" .. kind })
+end
+
+local function media_blocks(v, title)
+  local out = pandoc.Blocks({})
+  for _, m in ipairs(list(v)) do
+    local b = media_item(m, title)
+    if b then out:insert(b) end
+  end
+  if #out == 0 then return out end
+  return pandoc.Blocks({ pandoc.Div(out, { class = "media" }) })
+end
+
 local function embeds_blocks(v)
   local out = pandoc.Blocks({})
   for _, e in ipairs(list(v)) do
@@ -402,8 +473,11 @@ end
 
 local function artwork_page(meta, body)
   local out = pandoc.Blocks({})
-  out:extend(body)
-  out:extend(embeds_blocks(meta.embeds))
+  -- the works speak first: media, then the description, then the details
+  out:extend(media_blocks(meta.media, str(meta.title)))
+  out:extend(embeds_blocks(meta.embeds))            -- older entries, before "media"
+  out:extend(images_blocks(meta.images, str(meta.title)))
+  if #body > 0 then out:insert(pandoc.Div(body, { class = "description" })) end
 
   local info = pandoc.Blocks({})
   local kind = str(meta.kind)
@@ -451,7 +525,6 @@ local function artwork_page(meta, body)
   if #lks > 0 then info:insert(block_list("Links", lks)) end
 
   if #info > 0 then out:insert(pandoc.Div(info, { class = "info" })) end
-  out:extend(images_blocks(meta.images, str(meta.title)))
   return out
 end
 
@@ -459,12 +532,13 @@ local function event_page(meta, body)
   local out = pandoc.Blocks({})
   local head = pandoc.Inlines({})
   local w, d = where(meta), format_dates(meta)
-  if str(meta.kind) ~= "" then head:insert(pandoc.Str(str(meta.kind))) end
-  for _, s in ipairs({ w, d }) do
-    if s ~= "" then
-      if #head > 0 then head:insert(pandoc.LineBreak()) end
-      head:extend(pandoc.Inlines(s))
-    end
+  local parts = {}
+  if str(meta.kind) ~= "" then parts[#parts + 1] = pandoc.Span(pandoc.Inlines(str(meta.kind)), { class = "label" }) end
+  if w ~= "" then parts[#parts + 1] = pandoc.Span(pandoc.Inlines(w)) end
+  if d ~= "" then parts[#parts + 1] = pandoc.Span(pandoc.Inlines(d), { class = "date" }) end
+  for i, sp in ipairs(parts) do
+    if i > 1 then head:insert(pandoc.LineBreak()) end
+    head:insert(sp)
   end
   if #head > 0 then out:insert(pandoc.Div({ pandoc.Para(head) }, { class = "info first" })) end
   out:extend(body)
@@ -591,7 +665,13 @@ local function joined(parts, sep)
 end
 
 local function field(v) local x = str(v); return x ~= "" and meta_inlines(v) or nil end
-local function quoted(v) local x = str(v); return x ~= "" and txt("“" .. x .. "”") or nil end
+-- “Title” — quotes already inside the title become single quotes: “A ‘B’”
+local function quoted(v)
+  local x = str(v)
+  if x == "" then return nil end
+  x = x:gsub("“", "‘"):gsub("”", "’"):gsub('"(.-)"', "‘%1’")
+  return txt("“" .. x .. "”")
+end
 local function italic(v) local x = str(v); return x ~= "" and pandoc.Inlines({ pandoc.Emph(meta_inlines(v)) }) or nil end
 
 local function period_of(e)
@@ -697,6 +777,7 @@ local function exhibitions_from_events()
       if str(m[f]) == "" then complete = false end
     end
     if not event_year(m) then complete = false end
+    if #strings(m.artworks) == 0 and #list(m.other_works) == 0 then complete = false end
     -- incomplete events stay out of the CV until all fields are filled in
     if complete and not truthy(m.hide_from_cv) then
       local inl = joined(cleanpart({ field(m.kind), quoted(m.title), field(m.venue), field(m.city), field(m.country) }))
@@ -794,17 +875,18 @@ local function cv_typst(meta)
   local h = meta.pdf_header or {}
   local t = {}
   local function add(x) t[#t + 1] = x end
+  add('#let mono(size: 8pt, body) = text(font: "Fragment Mono", size: size, body)')
 
   -- header: name, subtitle, personal details | photo
   local left = {}
-  left[#left + 1] = '#text(size: 17pt, weight: "bold")[' .. ty_str(str(h.name) ~= "" and str(h.name) or "Enrico Turletti") .. ']'
+  left[#left + 1] = '#text(size: 17pt, weight: 600)[' .. ty_str(str(h.name) ~= "" and str(h.name) or "Enrico Turletti") .. ']'
   if str(h.subtitle) ~= "" then
-    left[#left + 1] = '#v(0.15em)#text(size: 11pt)[' .. ty_str(str(h.subtitle)) .. ']'
+    left[#left + 1] = '#v(0.3em)#mono(size: 9pt)[' .. ty_str(str(h.subtitle)) .. ']'
   end
   local rows = {}
   for _, d in ipairs(list(h.details)) do
     if str(d.value) ~= "" then
-      rows[#rows + 1] = '[#emph[' .. ty_str(str(d.label)) .. ']], [' .. ty(meta_inlines(d.value)) .. ']'
+      rows[#rows + 1] = '[#mono[' .. ty_str(str(d.label)) .. ']], [' .. ty(meta_inlines(d.value)) .. ']'
     end
   end
   if #rows > 0 then
@@ -821,7 +903,7 @@ local function cv_typst(meta)
 
   -- sections
   for _, sec in ipairs(cv_sections(meta, false)) do
-    add('#block(above: 2.2em, below: 0.9em, sticky: true)[#text(weight: "bold", size: 11.5pt)[' .. ty_str(sec.title) .. ']]')
+    add('#block(above: 2.4em, below: 0.9em, sticky: true)[#mono(size: 9.5pt)[' .. ty_str(sec.title) .. ']]')
     local cells = {}
     local last_period = nil
     for _, e in ipairs(sec.entries) do
@@ -832,7 +914,7 @@ local function cv_typst(meta)
       if e.details and str(e.details) ~= "" then
         body = body .. ' \\\n#text(fill: luma(70))[' .. ty_lines(e.details) .. ']'
       end
-      cells[#cells + 1] = '[' .. ty_str(per) .. '], [' .. body .. ']'
+      cells[#cells + 1] = '[#mono[' .. ty_str(per) .. ']], [' .. body .. ']'
     end
     add('#grid(columns: (2.3cm, 1fr), column-gutter: 0.4cm, row-gutter: 0.85em, ' .. table.concat(cells, ",\n") .. ')')
   end
@@ -842,7 +924,7 @@ local function cv_typst(meta)
   local foot = {}
   if str(f.declaration) ~= "" then foot[#foot + 1] = '#text(size: 9pt)[' .. ty(meta_inlines(f.declaration)) .. ']' end
   local date = str(f.date)
-  if date == "" then date = os.date("%d/%m/%Y") end
+  if date == "" then date = os.date("%Y.%m.%d") end
   local place = str(f.place)
   if place ~= "" or str(f.declaration) ~= "" then
     foot[#foot + 1] = '#v(0.6em)#text(size: 9pt)[' .. ty_str((place ~= "" and (place .. ", ") or "") .. date) .. ']'
@@ -862,14 +944,21 @@ local function cv_page(meta, body, is_html)
   local out = pandoc.Blocks({})
   out:extend(body)
   for _, sec in ipairs(cv_sections(meta, true)) do
-    local items = {}
+    local rows = pandoc.Blocks({})
+    local last = nil
     for _, e in ipairs(sec.entries) do
-      local inl = pandoc.Inlines({})
-      if e.period ~= "" then inl:extend(pandoc.Inlines("(" .. e.period .. ") ")) end
-      inl:extend(e.inlines)
-      items[#items + 1] = inl
+      -- like in the PDF, a repeated year is written once
+      local per = e.period
+      if per ~= "" and per == last and #per == 4 then per = "" else last = e.period end
+      rows:insert(pandoc.Div({
+        pandoc.Div({ pandoc.Plain(pandoc.Inlines(per)) }, { class = "cv-period date" }),
+        pandoc.Div({ pandoc.Plain(e.inlines) }, { class = "cv-text" }),
+      }, { class = "cv-row" }))
     end
-    out:insert(block_list(sec.title, items))
+    out:insert(pandoc.Div({
+      pandoc.Para({ pandoc.Span(pandoc.Inlines(sec.title .. ":"), { class = "label" }) }),
+      pandoc.Div(rows, { class = "cv-list" }),
+    }, { class = "cv-section" }))
   end
   local pdf = str(meta.pdf)
   local href = pdf ~= "" and url(pdf) or "cv.pdf"

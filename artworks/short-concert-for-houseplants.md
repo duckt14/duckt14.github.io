@@ -5,26 +5,26 @@ draft: false
 year: 2023
 kind: sound art installation
 collaborators:
-  - Fortuna De Nardo
-  - Eugenio Nicolella
-  - Lorenzo Peluffo
+- Fortuna De Nardo
+- Eugenio Nicolella
+- Lorenzo Peluffo
 materials:
-  - houseplants
-  - bioelectrical sensors
-  - computer-generated sound
+- houseplants
+- bioelectrical sensors
+- computer-generated sound
 tools: []
-embeds:
-  - code: <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1658727504&color=%23002b36&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+media:
+- type: image
+  image: /images/short_concert_for_houseplants/ET-Short_concert_for_houseplants_1-Madrid_2023.webp
+- type: image
+  image: /images/short_concert_for_houseplants/ET-Short_concert_for_houseplants_2-Madrid_2023.webp
+- type: image
+  image: /images/short_concert_for_houseplants/ET-Short_concert_for_houseplants_4-Madrid_2023.webp
+- type: image
+  image: /images/short_concert_for_houseplants/ET-Short_concert_for_houseplants_3-Madrid_2023.webp
+- type: soundcloud
+  url: https://api.soundcloud.com/tracks/1658727504
 links: []
-images:
-  - image: /images/short_concert_for_houseplants/ET-Short_concert_for_houseplants_1-Madrid_2023.webp
-    caption: ''
-  - image: /images/short_concert_for_houseplants/ET-Short_concert_for_houseplants_2-Madrid_2023.webp
-    caption: ''
-  - image: /images/short_concert_for_houseplants/ET-Short_concert_for_houseplants_4-Madrid_2023.webp
-    caption: ''
-  - image: /images/short_concert_for_houseplants/ET-Short_concert_for_houseplants_3-Madrid_2023.webp
-    caption: ''
 collections: []
 ---
 

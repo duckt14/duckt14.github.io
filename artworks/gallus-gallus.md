@@ -5,29 +5,28 @@ draft: false
 year: 2024
 kind: video installation and artbook
 collaborators:
-  - Lorenzo Peluffo
+- Lorenzo Peluffo
 materials:
-  - artist's book
-  - bioacoustic recordings
-  - surveillance camera
-  - artificial intelligence
-  - monitors
+- artist's book
+- bioacoustic recordings
+- surveillance camera
+- artificial intelligence
+- monitors
 tools: []
-embeds: []
+media:
+- type: image
+  image: /images/gallus_gallus/gallus_0.webp
+- type: image
+  image: /images/gallus_gallus/gallus_1.webp
+- type: image
+  image: /images/gallus_gallus/gallus_2.webp
+- type: image
+  image: /images/gallus_gallus/gallus_3.webp
 links: []
-images:
-  - image: /images/gallus_gallus/gallus_0.webp
-    caption: ''
-  - image: /images/gallus_gallus/gallus_1.webp
-    caption: ''
-  - image: /images/gallus_gallus/gallus_2.webp
-    caption: ''
-  - image: /images/gallus_gallus/gallus_3.webp
-    caption: ''
 collections:
-  - name: Interspecies Library
-    city: New York City
-    country: United States of America
+- name: Interspecies Library
+  city: New York City
+  country: United States of America
 ---
 
 _Gallus gallus. Diary of 10 Nights in August_ explores the boundaries between observation, interpretation and imagination when humans attempt to make sense of the expressions of another species. The project is based on ten nights of bioacoustic recordings documenting the sleep vocalisations of two red hens, Monica and Samantha. Through a custom-built artificial intelligence system, these recordings are analysed and used to generate speculative interpretations of their dreams. The work brings together an artist's book, video documentation and visualisations, reflecting on how meaning is constructed when approaching forms of expression beyond human language.

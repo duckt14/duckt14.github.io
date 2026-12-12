@@ -6,20 +6,19 @@ year: 2025
 kind: multisensorial installation
 collaborators: []
 materials:
-  - audiovisual
-  - wearable devices
+- audiovisual
+- wearable devices
 tools: []
-embeds: []
+media:
+- type: image
+  image: /images/sumschivara/sumschivara-1.webp
+- type: image
+  image: /images/sumschivara/sumschivara-2.webp
+- type: image
+  image: /images/sumschivara/sumschivara-3.webp
+- type: image
+  image: /images/sumschivara/sumschivara-4.webp
 links: []
-images:
-  - image: /images/sumschivara/sumschivara-1.webp
-    caption: ''
-  - image: /images/sumschivara/sumschivara-2.webp
-    caption: ''
-  - image: /images/sumschivara/sumschivara-3.webp
-    caption: ''
-  - image: /images/sumschivara/sumschivara-4.webp
-    caption: ''
 collections: []
 ---
 

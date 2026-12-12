@@ -6,22 +6,21 @@ year: 2026
 kind: sound installation
 collaborators: []
 materials:
-  - kiwi plants
-  - electrophysiological sensors
-  - generative sound
-  - shortwave radio
+- kiwi plants
+- electrophysiological sensors
+- generative sound
+- shortwave radio
 tools: []
-embeds: []
+media:
+- type: image
+  image: /images/kiwi_supply/kiwi_supply-1.webp
+- type: image
+  image: /images/kiwi_supply/kiwi_supply-2.webp
+- type: image
+  image: /images/kiwi_supply/kiwi_supply-3.webp
+- type: image
+  image: /images/kiwi_supply/kiwi_supply-4.webp
 links: []
-images:
-  - image: /images/kiwi_supply/kiwi_supply-1.webp
-    caption: ''
-  - image: /images/kiwi_supply/kiwi_supply-2.webp
-    caption: ''
-  - image: /images/kiwi_supply/kiwi_supply-3.webp
-    caption: ''
-  - image: /images/kiwi_supply/kiwi_supply-4.webp
-    caption: ''
 collections: []
 ---
 

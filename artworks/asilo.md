@@ -5,28 +5,27 @@ draft: false
 year: 2026
 kind: sound installation
 collaborators:
-  - Lorenzo Peluffo
+- Lorenzo Peluffo
 materials:
-  - plants
-  - computer
-  - electronic devices
-  - audio monitors
+- plants
+- computer
+- electronic devices
+- audio monitors
 tools: []
-embeds: []
+media:
+- type: image
+  image: /images/uploads/asilo-1-slack.webp
+- type: image
+  image: /images/uploads/asilo-2-slack.webp
+- type: image
+  image: /images/uploads/asilo-3-slack.webp
+- type: image
+  image: /images/uploads/asilo-5-slack.webp
+- type: image
+  image: /images/uploads/asilo-6-slack.webp
+- type: image
+  image: /images/uploads/asilo-8-slack.webp
 links: []
-images:
-  - image: /images/uploads/asilo-1-slack.webp
-    caption: ''
-  - image: /images/uploads/asilo-2-slack.webp
-    caption: ''
-  - image: /images/uploads/asilo-3-slack.webp
-    caption: ''
-  - image: /images/uploads/asilo-5-slack.webp
-    caption: ''
-  - image: /images/uploads/asilo-6-slack.webp
-    caption: ''
-  - image: /images/uploads/asilo-8-slack.webp
-    caption: ''
 collections: []
 ---
 

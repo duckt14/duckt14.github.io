@@ -11,7 +11,7 @@ format:
     margin:
       x: 2cm
       y: 2cm
-    mainfont: Liberation Sans
+    mainfont: Albert Sans
     fontsize: 9.5pt
     page-numbering: "1 / 1"
     font-paths:

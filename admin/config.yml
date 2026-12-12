@@ -69,13 +69,6 @@ collections:
         search_fields: [title]
         multiple: true
         required: false
-      - name: embeds
-        label: Audio / video (codice di incorporamento)
-        widget: list
-        required: false
-        hint: "Incolla il codice 'Embed' di Bandcamp, SoundCloud o YouTube."
-        fields:
-          - { name: code, label: Codice, widget: text }
       - name: links
         label: Link
         widget: list
@@ -83,13 +76,47 @@ collections:
         fields:
           - { name: label, label: Testo, widget: string }
           - { name: url, label: Indirizzo, widget: string }
-      - name: images
-        label: Immagini
+      - name: media
+        label: Media (immagini, video, audio)
         widget: list
         required: false
-        fields:
-          - { name: image, label: Immagine, widget: image }
-          - { name: caption, label: Didascalia, widget: string, required: false }
+        hint: "Compaiono per primi nella pagina, nell'ordine scelto qui. Trascina per riordinare."
+        types:
+          - name: image
+            label: Immagine
+            widget: object
+            summary: "{{fields.image}}"
+            fields:
+              - { name: image, label: Immagine, widget: image }
+              - &m_caption { name: caption, label: Didascalia, widget: string, required: false }
+          - name: youtube
+            label: Video YouTube
+            widget: object
+            summary: "{{fields.url}}"
+            fields:
+              - { name: url, label: Link del video, widget: string, hint: "Il link normale della pagina, es. https://www.youtube.com/watch?v=…" }
+              - *m_caption
+          - name: soundcloud
+            label: Audio SoundCloud
+            widget: object
+            summary: "{{fields.url}}"
+            fields:
+              - { name: url, label: Link della traccia o della playlist, widget: string, hint: "Il link normale della pagina, es. https://soundcloud.com/…" }
+              - *m_caption
+          - name: bandcamp
+            label: Audio Bandcamp
+            widget: object
+            summary: Bandcamp
+            fields:
+              - { name: code, label: Codice di incorporamento, widget: text, hint: "Su Bandcamp: Share / Embed, poi copia il codice. Colori e dimensioni vengono uniformati dal sito." }
+              - *m_caption
+          - name: embed
+            label: Altro (codice di incorporamento)
+            widget: object
+            summary: Embed
+            fields:
+              - { name: code, label: Codice, widget: text }
+              - *m_caption
       - name: collections
         label: Collezioni
         widget: list

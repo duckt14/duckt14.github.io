@@ -2,12 +2,26 @@
    Enrico Turletti — site style
    Proportions taken from the design mockups (1440 px wide):
    left margin 75 px, right column at 600 px, text 30 px / 38 px.
+
+   Type: Albert Sans for the voice (text, navigation),
+         Fragment Mono for the "instrument" layer (headings,
+         labels, dates, captions). Black and white only.
    ========================================================= */
 
+@font-face { font-family: "Albert Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/AlbertSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Albert Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/AlbertSans-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Albert Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/AlbertSans-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Albert Sans"; font-style: italic; font-weight: 600; font-display: swap; src: url("fonts/AlbertSans-SemiBoldItalic.woff2") format("woff2"); }
+@font-face { font-family: "Fragment Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/FragmentMono-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Fragment Mono"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/FragmentMono-Italic.woff2") format("woff2"); }
+
 :root {
-  --ink: #232323;
-  --muted: #8a8a8a;
+  --ink: #111111;
+  --muted: #6e6e6e;
   --paper: #ffffff;
+  --sans: "Albert Sans", "Fragment Mono", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "Fragment Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --mono-size: 0.8em;          /* the mono layer is set a little smaller */
   --size: clamp(17px, 2.08vw, 30px);
   --lead: 1.27;
   --line: calc(var(--size) * var(--lead));
@@ -26,7 +40,8 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  font-family: var(--sans);
+  font-feature-settings: "kern" 1;
   font-size: var(--size);
   line-height: var(--lead);
   font-weight: 400;
@@ -39,7 +54,8 @@ body {
 header#title-block-header, .quarto-title-block, #quarto-header { display: none; }
 
 a { color: inherit; text-decoration: none; }
-a:hover, a:focus-visible { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+a:hover, a:focus-visible { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 
 p { margin: 0 0 var(--line); }
 em, i { font-style: italic; }
@@ -106,9 +122,61 @@ strong, b { font-weight: 600; }
 
 .site-content > :first-child { margin-top: 0; }
 .site-content p:last-child { margin-bottom: 0; }
-.site-content ul, .site-content ol { margin: 0 0 var(--line); padding-left: 1.1em; }
-.site-content h2, .site-content h3 { font-size: 1em; font-weight: 400; margin: 0; }
 
+/* ---------- The instrument layer: Fragment Mono ---------- */
+
+.label,
+.date,
+.caption,
+.site-content h2,
+.site-content h3,
+.site-content h4,
+code, kbd, samp {
+  font-family: var(--mono);
+  font-size: var(--mono-size);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Headings inside descriptions: same calm size, told apart by the
+   mono face and by the air above them */
+.site-content h2,
+.site-content h3,
+.site-content h4 {
+  line-height: var(--lead);
+  margin: calc(var(--line) * 1.6) 0 calc(var(--line) * 0.35);
+}
+.site-content h3 { font-style: italic; }
+.site-content h4 { color: var(--muted); }
+.description > :first-child,
+.description > section:first-child > :first-child { margin-top: 0; }
+section.level2, section.level3 { margin: 0; }
+
+/* Links inside running text are visible, in the same ink */
+.description a, .site-content > p a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.16em;
+}
+
+/* Lists: an en dash for bullets, two-digit mono numbers for ordered lists */
+.site-content ul, .site-content ol { margin: 0 0 var(--line); padding-left: 1.6em; }
+.site-content ul { list-style: none; }
+.site-content ul > li { position: relative; }
+.site-content ul > li::before { content: "–"; position: absolute; left: -1.1em; }
+.site-content ol { list-style: decimal-leading-zero; }
+.site-content ol > li::marker { font-family: var(--mono); font-size: var(--mono-size); }
+
+blockquote {
+  margin: 0 0 var(--line);
+  padding-left: 1.1em;
+  border-left: 1px solid var(--ink);
+}
+hr { border: 0; border-top: 1px solid var(--ink); margin: var(--line) 0; }
+code { font-size: 0.85em; }
+
+.description { margin-top: var(--line); }
+.description:first-child { margin-top: 0; }
 .info { margin-top: var(--line); }
 .info.first { margin-top: 0; }
 .info p { margin-bottom: var(--line); }
@@ -116,17 +184,27 @@ strong, b { font-weight: 600; }
 
 .contacts { margin-top: var(--line); }
 
-/* Images */
-.images { margin-top: var(--line); display: grid; gap: calc(var(--line) * 0.6); }
+/* Images and players */
+.media,
+.images { display: grid; gap: calc(var(--line) * 0.6); }
+.images { margin-top: var(--line); }
+.media + .description { margin-top: calc(var(--line) * 1.4); }
 .figure { margin: 0; }
 .figure img { display: block; width: 100%; height: auto; }
-.caption { font-size: 0.6em; line-height: 1.35; color: var(--muted); margin-top: 0.4em; }
+.caption { font-size: calc(var(--mono-size) * 0.75); line-height: 1.4; color: var(--muted); margin-top: 0.5em; }
+.figure iframe { display: block; width: 100%; max-width: 100%; border: 0; }
+.figure iframe.video { aspect-ratio: 16 / 9; height: auto; }
 
-/* Audio / video players */
 .embed { margin: var(--line) 0; }
 .embed p { margin: 0; }
 .embed iframe { display: block; width: 100%; max-width: 100%; border: 0; }
 .embed iframe[src*="youtube"], .embed iframe[src*="vimeo"] { aspect-ratio: 16 / 9; height: auto; }
+
+/* CV: a mono column for the years, as in the PDF */
+.cv-section { margin-bottom: var(--line); }
+.cv-section > p { margin-bottom: 0; }
+.cv-row { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); column-gap: 0.6em; align-items: baseline; margin-bottom: calc(var(--line) * 0.3); }
+.cv-period p, .cv-text p { margin: 0; }
 
 /* Library */
 .bibliography p { margin: 0; }

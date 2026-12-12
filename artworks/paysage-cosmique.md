@@ -6,11 +6,9 @@ year: 2026
 kind: Audiovisual
 collaborators: []
 materials:
-  - Monitor
+- Monitor
 tools: []
-embeds: []
 links: []
-images: []
 collections: []
 ---
 

@@ -3,19 +3,25 @@ title: The Fabric of Morenica
 year: 2025
 kind: sound work
 materials:
-  - field recordings
-  - quantum computing
-  - granular synthesis
-embeds:
-  - code: |
-      <iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/track=1312529460/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/" seamless><a href="https://enricoturletti.bandcamp.com/track/the-fabric-of-morenica">The Fabric of Morenica by Enrico Turletti</a></iframe>
-images:
-  - image: /images/the_fabric_of_morenica/tfom-frequency_distribution.webp
-  - image: /images/the_fabric_of_morenica/tfom-network_of_audio_samples.webp
-  - image: /images/the_fabric_of_morenica/tfom-phonon_behaviour-1.webp
-  - image: /images/the_fabric_of_morenica/tfom-phonon_behaviour-2.webp
-  - image: /images/the_fabric_of_morenica/tfom-graphic_notation.webp
-  - image: /images/the_fabric_of_morenica/tfom-graphic_notation_BEC.webp
+- field recordings
+- quantum computing
+- granular synthesis
+media:
+- type: bandcamp
+  code: |
+    <iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/track=1312529460/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/" seamless><a href="https://enricoturletti.bandcamp.com/track/the-fabric-of-morenica">The Fabric of Morenica by Enrico Turletti</a></iframe>
+- type: image
+  image: /images/the_fabric_of_morenica/tfom-frequency_distribution.webp
+- type: image
+  image: /images/the_fabric_of_morenica/tfom-network_of_audio_samples.webp
+- type: image
+  image: /images/the_fabric_of_morenica/tfom-phonon_behaviour-1.webp
+- type: image
+  image: /images/the_fabric_of_morenica/tfom-phonon_behaviour-2.webp
+- type: image
+  image: /images/the_fabric_of_morenica/tfom-graphic_notation.webp
+- type: image
+  image: /images/the_fabric_of_morenica/tfom-graphic_notation_BEC.webp
 ---
 
 The Fabric of Morenica is a sound work that tells the story of the material ecology of the morainic amphitheater of Rivoli-Avigliana. The piece is the result of a small, portable quantum phononic device designed to enhance the spatial and temporal perception of the person using it. This device, no longer based on outdated silicon, has an architecture dynamically shaped by the same matter as the real phenomena it explores. It is a computer capable of *thinking-with-the-world*, not simply simulating it—a machine that does not merely calculate, but vibrates, reacts, and resonates like what it observes. It allows us to explore reality with a gaze more attuned to its complexity.
