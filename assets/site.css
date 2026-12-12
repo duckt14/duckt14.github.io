@@ -10,8 +10,8 @@
 
 @font-face { font-family: "Albert Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/AlbertSans-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Albert Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/AlbertSans-Italic.woff2") format("woff2"); }
-@font-face { font-family: "Albert Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/AlbertSans-SemiBold.woff2") format("woff2"); }
-@font-face { font-family: "Albert Sans"; font-style: italic; font-weight: 600; font-display: swap; src: url("fonts/AlbertSans-SemiBoldItalic.woff2") format("woff2"); }
+@font-face { font-family: "Albert Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/AlbertSans-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Albert Sans"; font-style: italic; font-weight: 500; font-display: swap; src: url("fonts/AlbertSans-MediumItalic.woff2") format("woff2"); }
 @font-face { font-family: "Fragment Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/FragmentMono-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Fragment Mono"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/FragmentMono-Italic.woff2") format("woff2"); }
 
@@ -59,7 +59,7 @@ a:hover, a:focus-visible { text-decoration: underline; text-decoration-thickness
 
 p { margin: 0 0 var(--line); }
 em, i { font-style: italic; }
-strong, b { font-weight: 600; }
+strong, b { font-weight: 500; }   /* medium: marked, but in the same tone as the line */
 
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -90,7 +90,7 @@ strong, b { font-weight: 600; }
 .site-main::-webkit-scrollbar { display: none; }
 
 .site-nav { padding-left: var(--pad-x); padding-right: 1.2em; }
-.site-main { padding-right: var(--pad-x); }
+.site-main { padding-right: var(--pad-x); padding-left: 3.5em; margin-left: -3.5em; }   /* room for the hanging list markers */
 
 .site-content { max-width: 34em; min-width: 0; }
 
@@ -159,13 +159,35 @@ section.level2, section.level3 { margin: 0; }
   text-underline-offset: 0.16em;
 }
 
-/* Lists: an en dash for bullets, two-digit mono numbers for ordered lists */
-.site-content ul, .site-content ol { margin: 0 0 var(--line); padding-left: 1.6em; }
-.site-content ul { list-style: none; }
-.site-content ul > li { position: relative; }
-.site-content ul > li::before { content: "–"; position: absolute; left: -1.1em; }
-.site-content ol { list-style: decimal-leading-zero; }
-.site-content ol > li::marker { font-family: var(--mono); font-size: var(--mono-size); }
+/* Lists: a little smaller than the text, markers hanging in the margin
+   (so the left edge of the column stays one straight line),
+   an en dash for bullets, 01 02 03 for numbered lists — all in mono grey */
+.site-content ul,
+.site-content ol {
+  list-style: none;
+  margin: 0 0 var(--line);
+  padding: 0;
+  font-size: 0.9em;
+  line-height: 1.32;
+}
+.site-content li { margin: 0 0 0.3em; }
+.site-content li > p { margin: 0; }
+.site-content li > ul, .site-content li > ol { margin: 0.3em 0 0; padding-left: 1.4em; font-size: 1em; }
+.site-content ol { counter-reset: item; }
+.site-content ol > li { counter-increment: item; }
+.site-content ul > li::before,
+.site-content ol > li::before {
+  display: inline-block;
+  width: 2.6em;
+  margin-left: -2.6em;
+  padding-right: 0.7em;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: var(--mono-size);
+  color: var(--muted);
+}
+.site-content ul > li::before { content: "–"; }
+.site-content ol > li::before { content: counter(item, decimal-leading-zero); width: 3.25em; margin-left: -3.25em; }
 
 blockquote {
   margin: 0 0 var(--line);
@@ -186,9 +208,16 @@ code { font-size: 0.85em; }
 
 /* Images and players */
 .media,
-.images { display: grid; gap: calc(var(--line) * 0.6); }
+.images { display: grid; gap: calc(var(--line) * 0.5); }
 .images { margin-top: var(--line); }
-.media + .description { margin-top: calc(var(--line) * 1.4); }
+.media + .description { margin-top: calc(var(--line) * 2); }   /* one fixed module: the work ends, the text begins */
+
+/* Instrumental incipit: like the small caps that open a chapter in a
+   book, the first line of a description is written by the "machine" */
+.description > p:first-child::first-line {
+  font-family: var(--mono);
+  font-size: var(--mono-size);
+}
 .figure { margin: 0; }
 .figure img { display: block; width: 100%; height: auto; }
 .caption { font-size: calc(var(--mono-size) * 0.75); line-height: 1.4; color: var(--muted); margin-top: 0.5em; }
@@ -222,6 +251,9 @@ code { font-size: 0.85em; }
   .site-nav, .site-main { height: auto; overflow: visible; padding: 0; }
   .site-nav { margin-bottom: calc(var(--line) * 1.6); }
   .site-content { max-width: none; }
+  .site-main { margin-left: 0; }
+  .site-content ul, .site-content ol { padding-left: 2em; }
+  .site-content ol { padding-left: 2.6em; }
 
   .mobile-bar {
     display: flex;

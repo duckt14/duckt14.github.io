@@ -879,7 +879,7 @@ local function cv_typst(meta)
 
   -- header: name, subtitle, personal details | photo
   local left = {}
-  left[#left + 1] = '#text(size: 17pt, weight: 600)[' .. ty_str(str(h.name) ~= "" and str(h.name) or "Enrico Turletti") .. ']'
+  left[#left + 1] = '#text(size: 17pt, weight: 500)[' .. ty_str(str(h.name) ~= "" and str(h.name) or "Enrico Turletti") .. ']'
   if str(h.subtitle) ~= "" then
     left[#left + 1] = '#v(0.3em)#mono(size: 9pt)[' .. ty_str(str(h.subtitle)) .. ']'
   end
