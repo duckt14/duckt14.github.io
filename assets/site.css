@@ -211,12 +211,6 @@ code { font-size: 0.85em; }
 .images { display: grid; gap: calc(var(--line) * 0.5); }
 .images { margin-top: var(--line); }
 .media + .description { margin-top: calc(var(--line) * 2); }   /* one fixed module: the work ends, the text begins */
-
-/* Instrumental incipit: like the small caps that open a chapter in a
-   book, the first line of a description is written by the "machine" */
-.description > p:first-child::first-line {
-  font-family: var(--mono);
-}
 .figure { margin: 0; }
 .figure img { display: block; width: 100%; height: auto; }
 .caption { font-size: calc(var(--mono-size) * 0.75); line-height: 1.4; color: var(--muted); margin-top: 0.5em; }
