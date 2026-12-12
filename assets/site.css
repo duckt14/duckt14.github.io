@@ -90,7 +90,7 @@ strong, b { font-weight: 500; }   /* medium: marked, but in the same tone as the
 .site-main::-webkit-scrollbar { display: none; }
 
 .site-nav { padding-left: var(--pad-x); padding-right: 1.2em; }
-.site-main { padding-right: var(--pad-x); padding-left: 3.5em; margin-left: -3.5em; }   /* room for the hanging list markers */
+.site-main { padding-right: var(--pad-x); }
 
 .site-content { max-width: 34em; min-width: 0; }
 
@@ -159,14 +159,14 @@ section.level2, section.level3 { margin: 0; }
   text-underline-offset: 0.16em;
 }
 
-/* Lists: a little smaller than the text, markers hanging in the margin
-   (so the left edge of the column stays one straight line),
-   an en dash for bullets, 01 02 03 for numbered lists — all in mono grey */
+/* Lists: a little smaller than the text; the marker starts on the left
+   edge of the column and the words follow it — an en dash for bullets,
+   01 02 03 for numbered lists, in mono grey */
 .site-content ul,
 .site-content ol {
   list-style: none;
   margin: 0 0 var(--line);
-  padding: 0;
+  padding: 0 0 0 1.6em;
   font-size: 0.9em;
   line-height: 1.32;
 }
@@ -178,16 +178,16 @@ section.level2, section.level3 { margin: 0; }
 .site-content ul > li::before,
 .site-content ol > li::before {
   display: inline-block;
-  width: 2.6em;
-  margin-left: -2.6em;
-  padding-right: 0.7em;
-  text-align: right;
+  width: 2em;                 /* 1.6em of the list indent, at the smaller mono size */
+  margin-left: -2em;
+  text-align: left;
   font-family: var(--mono);
   font-size: var(--mono-size);
   color: var(--muted);
 }
 .site-content ul > li::before { content: "–"; }
-.site-content ol > li::before { content: counter(item, decimal-leading-zero); width: 3.25em; margin-left: -3.25em; }
+.site-content ol { padding-left: 2.4em; }
+.site-content ol > li::before { content: counter(item, decimal-leading-zero); width: 3em; margin-left: -3em; }
 
 blockquote {
   margin: 0 0 var(--line);
@@ -216,7 +216,6 @@ code { font-size: 0.85em; }
    book, the first line of a description is written by the "machine" */
 .description > p:first-child::first-line {
   font-family: var(--mono);
-  font-size: var(--mono-size);
 }
 .figure { margin: 0; }
 .figure img { display: block; width: 100%; height: auto; }
@@ -251,9 +250,6 @@ code { font-size: 0.85em; }
   .site-nav, .site-main { height: auto; overflow: visible; padding: 0; }
   .site-nav { margin-bottom: calc(var(--line) * 1.6); }
   .site-content { max-width: none; }
-  .site-main { margin-left: 0; }
-  .site-content ul, .site-content ol { padding-left: 2em; }
-  .site-content ol { padding-left: 2.6em; }
 
   .mobile-bar {
     display: flex;
