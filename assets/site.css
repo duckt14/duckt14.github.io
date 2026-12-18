@@ -209,22 +209,18 @@ code { font-size: 0.85em; }
 .contacts { margin-top: var(--line); }
 
 /* Formulas (MathML). The math font is chosen in the admin panel:
-   Pages → Site settings. Display formulas sit on the left edge,
-   like everything else on the page. */
+   Pages → Impostazioni del sito. Formulas on their own line are centred. */
 .math-serif math { font-family: "STIX Two Math", math; }
 .math-sans  math { font-family: "Noto Sans Math", math; }
 math { font-size: 1em; }
 math[display="block"] {
   display: block math;
-  width: fit-content;          /* the box hugs the formula, so it starts on the left edge */
-  max-width: 100%;
-  margin: calc(var(--line) * 0.8) 0;
+  margin: calc(var(--line) * 0.8) auto;
+  text-align: center;
   math-style: normal;
   overflow-x: auto;
   overflow-y: hidden;
 }
-/* formulas inside a line do not open up the line spacing */
-math:not([display="block"]) { line-height: 0; }
 
 /* Images and players */
 .media,
