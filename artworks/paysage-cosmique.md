@@ -83,6 +83,6 @@ Physical model and score: Python. Sound: SuperCollider, stereo. Images: Bevy, re
 
 > J. B. Hartle, S. W. Hawking, _Wave function of the Universe_, Phys. Rev. D 28 (1983) 2960
 
-> S.T. Yau, S. Nadis, _The Shape of Inner Space: String Theory and the Geometry of the Universe's Hidden Dimensions_ (2010)
-
 > L. Susskind, _The anthropic landscape of string theory_ (2003)
+
+> S.T. Yau, S. Nadis, _The Shape of Inner Space: String Theory and the Geometry of the Universe's Hidden Dimensions_ (2010)
