@@ -1,64 +1,88 @@
 ---
 title: Paysage cosmique
-nav_title: ''
 draft: false
 year: 2026
 kind: Audiovisual
-collaborators: []
 materials:
-- Monitor
-tools: []
-links: []
-collections: []
+  - Monitor
 ---
 
-_Paysage cosmique_ is a generative audiovisual work that explores the hidden dimensions of space and the possibility of a landscape composed of multiple universes, each with its own geometry, energy and physical laws. Based on the Bousso–Polchinski model, developed within the framework of string theory, the work translates the mathematical description of these possible universes into sound and light. A generative system simulates transitions between universes, following a journey through different configurations of the landscape. A microtonal digital organ and a continuously evolving visual environment give perceptible form to the underlying calculations, creating an audiovisual experience in which every sound and image derives from the same mathematical model.
+_Paysage cosmique_ is a generative audiovisual work about the possibility that our universe is only one of an immense number of possible universes, each with its own geometry, energy and physical laws. It is based on the Bousso–Polchinski model, developed within string theory, and it translates the mathematical description of these universes into sound and light. A microtonal organ and an evolving landscape of light follow a journey from one universe to the next. No note is written and no image is drawn by hand: every sound and every image is derived from the same calculation.
 
 ## The landscape of possible universes
 
-The theoretical framework of the work is based on the Bousso–Polchinski model, which describes how fields of force can thread the hidden dimensions of space in an immense number of different combinations. Each combination corresponds to a possible universe, characterised by its own energy and physical properties. Together, these possibilities form what Leonard Susskind later described as the landscape: a vast space of possible universes arising from string theory.
+String theory requires space to have more dimensions than the three we perceive. The additional ones are curled up at every point, too small to be detected, and they contain \*cycles\*, closed surfaces that cannot be shrunk away, like the hole of a ring. Fields of force can wrap around these cycles, much as magnetic field lines thread a coil, and their strength comes only in whole units. A universe is therefore described by a list of whole numbers, its \*fluxes\*, one for each cycle.
 
-Within this model, a universe can decay into another through a process in which a bubble of a new universe emerges and expands. Each transition involves a change in the fluxes threading the hidden dimensions, altering the energy and properties of the resulting universe.
+In 2000 Raphael Bousso and Joseph Polchinski showed that each flux adds energy to empty space, so that the energy of a universe is
 
-The generative system explores these transitions by following a path through the landscape. As the journey progresses, universes can become colder, vaster and slower, approaching configurations whose positive energy lies increasingly close to zero. The sequence follows the mathematical conditions of the model, allowing the landscape to unfold as a succession of related but distinct universes.
+$$V(n) = \Lambda_0 + \tfrac{1}{2}\sum\_{i=1}^{J} (n_i\\, q_i)^2$$
 
-## A generative audiovisual system
+where \*nᵢ\* are the fluxes, \*qᵢ\* the charges of the cycles and Λ₀ a negative constant. With many cycles the possible universes form a lattice so dense in energy that some of them fall almost exactly at zero, which offers a natural explanation for the tiny cosmological constant of our own universe. Leonard Susskind later called this space of possibilities the \*landscape\*.
 
-The work is produced through a generative system that simulates the physical model and translates its calculations into two interconnected forms: sound, synthesised through SuperCollider, and visual imagery, generated using the Bevy rendering engine.
+A universe is not eternal. Quantum mechanics allows it to decay: a membrane is born, absorbs one unit of flux and becomes the wall of a bubble in which a new universe grows. A universe with positive energy expands, has a horizon and glows with a faint temperature; the closer its energy to zero, the colder, vaster and slower it is. A universe with negative energy ends in a collapse, a \*crunch\*.
 
-The simulation is developed in Python. Its numerical outputs determine the parameters of both the sound synthesis and the visual environment, ensuring that the two components derive from the same underlying calculations. The audiovisual material is therefore not manually composed or drawn, but generated through the behaviour and properties of the simulated model.
+## The journeys
 
-The system can explore different configurations of the landscape and follow different paths through its possible universes. Each exploration produces a sequence of events in which changes in the physical model determine the evolution of both sound and image.
+The generative system simulates these decays one at a time, with the probabilities given by the theory of vacuum decay. Each exploration is a different journey through the landscape, and the work exists in several forms.
 
-## The microtonal organ and the structure of sound
+The long journeys cross several landscapes, each with its own number of cycles, its own geometry and its own palette of sound and colour, joined by bridges in which the geometry of the hidden dimensions itself changes: a collapse that rebounds into a new expansion, or a _conifold transition_, in which some cycles vanish and others are born. They follow three kinds of history: the path of a single observer descending from universe to universe; the tree of eternal inflation, which returns to earlier universes to descend along other branches; and the history favoured by the wave function of the universe, which begins in the coldest and most open regions of the landscape.
 
-The sonic component is built around a microtonal digital organ, in which individual voices correspond to the fluxes or cycles associated with the hidden dimensions. Each universe is expressed through a specific combination of pitches, forming a harmonic structure derived from the geometry of the model.
+The shorter versions, _Descente vers notre univers_, follow a single descent through universes ever colder, vaster and slower, down to the one whose energy, still positive, comes closest to zero, as in our own, and they come to rest in that stillness.
 
-The musical parameters are calculated from different physical properties:
+## From calculation to score
 
-- **Pitch and harmony:** the ratios between the charges associated with the hidden cycles determine the intervals of the scale, without relying on equal temperament.
-- **Timbre:** the vibration modes of the walls of each bubble determine the spectral characteristics of the organ pipes, replacing conventional harmonic structures with resonances derived from the simulated geometry.
-- **Rhythm:** the flux quanta generate rhythmic patterns distributed across cycles of different lengths.
-- **Pulse:** the expansion rate of each universe determines the temporal movement of the composition.
-- **Sound density:** the temperature of each universe controls the density of granular sound events.
-- **Spatial resonance:** the size of each universe's horizon determines the duration of its echo.
+The simulation, written in Python, turns each journey into a score. For every universe it computes the energy, the expansion rate, the temperature and the horizon of de Sitter space, the lifetime and the events that occur: symmetries of the cycles, recurrences, collisions, the approach of a crunch. The lifetimes span tens of orders of magnitude, so the durations of the music follow their logarithm. The proportions are compressed but the order is kept, and a universe that lives longer always lasts longer in the music. No duration is set by hand.
 
-As the system moves from one universe to another, individual voices change their pitch and timbre according to the corresponding transition. The composition develops through gradual microtonal movements and long temporal processes, allowing the differences between successive universes to emerge through listening.
+The composition therefore lies in choosing the correspondences between physical quantities and musical parameters, not in choosing the notes.
+
+## The microtonal organ
+
+At the centre of the sound is a microtonal organ of 8 to 24 voices, one for each cycle of the hidden dimensions. Each universe is a chord, and each step of the journey moves a single voice by a few cents, gliding at between 4 and 40 cents per second, while every other voice stays where it is.
+
+- _Pitch and harmony_. The charges of the cycles are the eigenvalues of the Cartan matrix of a \*D\*\_J singularity, the geometry of cycles that touch in a chain. Their ratios, folded into the octave, form the skeleton of the scale, with no tempered or traditional pitch. Each degree is then shifted in proportion to its flux.
+- _Timbre_. Each pipe sounds the vibration modes of a bubble wall instead of natural harmonics. A low drone, between 35 and 120 Hz and fixed for each landscape, is tuned to the spectrum of a vibrating string.
+- _Rhythm_. Each flux becomes a rhythm: \*nᵢ\* attacks spread as evenly as possible over a cycle of 5 to 16 steps. Cycles of different lengths drift out of phase, and when a decay changes a flux, one attack is added or removed. The pulse follows the Hubble time, and becomes extremely slow near zero energy.
+- _Density and space_. The Gibbons–Hawking temperature governs the density and register of thermal grains: hot universes fill the spectrum, cold ones withdraw into the bass. The radius of the horizon sets the time of the echo, and the horizon's own resonances become bells, damped when hot and ringing when cold.
+- _Form_. A Poincaré recurrence brings back a fragment of the past; a symmetry of the cycles makes two voices exchange their places; the collapse of a universe becomes a crunch.
+
+Some of these laws meet familiar musical practice: rhythms that gain or lose one attack at a time recall the additive processes of Philip Glass, cycles of different lengths drift out of phase as in Steve Reich, dense microtonal clusters recall György Ligeti, and the slow, sustained organ near zero energy recalls Kali Malone. These are meeting points, not models: in each case the process is dictated by the physics.
+
+## The voices
+
+Around the organ, nearly forty voices in six families, arranged by register, tell the events of the journey, each with its own synthesis and its own effects. _The air_, above 7 kHz, is born from the music itself, through a turbulent cascade and sympathetic resonances. _The orchestra_ includes bubble walls played as bowed membranes that recede and redden, horizon bells, supersymmetric mirrors, a chorus of near-degenerate universes and open strings stretched between branes. _Thermal light_ gathers the Gibbons–Hawking grains and the quantum foam. _The rhythm_ is played on struck membranes. _Gravity_, below 140 Hz, joins a sub-bass voice of the gravitational potential, closed strings tuned as circular waveguides, moduli modelled as coupled oscillators and a background of gravitational waves. _Events_ such as nucleations, black holes, unstable universes and paths not taken are each rendered by a technique that mirrors their physics: superposition and decoherence for the paths not taken, nonlinear feedback for instability, time dilation and freezing for black holes.
+
+The synthesis combines modal resonators, physical models, granular and filtered noise, additive and coupled oscillators, feedback networks and spectral processing. The acoustic space follows the geometry of each universe: an absorbing horizon in de Sitter space, periodic reflections from the boundary of anti-de Sitter space. For each scene the score chooses a protagonist among the voices, and the others make room for it.
 
 ## The visual landscape
 
-The visual environment is generated from the same calculations that shape the sound. The hidden dimensions and their associated fluxes become a complex structure of light, organised as a bundle of strands and fibres. Each strand corresponds to a voice, while individual fibres represent the flux quanta threading the hidden dimensions.
+The images are not illustrations of the music but a second translation of the same numbers, synchronised with the sound to the single frame.
 
-The formation and expansion of bubbles are visualised through structures whose geometry and vibration patterns derive from the simulated properties of their walls. These resonate according to the same modes used to generate the timbre of the organ pipes, establishing a correspondence between their visual and sonic behaviour.
+The journey is a bundle of light, like a nerve, with one strand for each cycle and one fibre for each unit of flux; at every decay a fibre detaches, closes into a ring and drifts away. The wall of each new bubble expands, passes through the viewer and resonates in the same modes as the organ pipes, its nodal lines lighting up like Chladni figures, before receding towards the horizon, reddening and fading as its sound does. Every positive-energy universe is enclosed by an iridescent horizon, on which pairs of quanta are born at the rhythm of the thermal grains.
 
-Other elements of the model also acquire a visual form, including the horizons of individual universes, their energy levels and the network of possible configurations. In some explorations, the energy landscape takes the shape of a glass-like surface on which the transitions between universes progressively leave their mark. The resulting structure becomes a spatial record of the journey, retaining traces of the time spent in each configuration.
+The energy of the landscape appears as a vast glass bowl whose floor lies below zero, with a glowing corona where it crosses zero: the sea of almost flat universes among which our own would lie. On the bowl, at the energy of each universe visited, a glass ledge grows as wide as the time spent there, so that the descent leaves behind an amphitheatre of its own memory. Around the journey stands the lattice of possible universes, present around us, fading into memory behind us, latent ahead.
 
-The camera moves continuously through these structures, following the different layers of the environment as they become prominent in the sound. Rather than relying on a predetermined sequence of shots, the visual exploration responds to the evolving relationships within the audiovisual system.
+No shot is planned by hand. In each scene the gaze moves slowly towards the layer of the sound that leads it: beside the bundle for the rhythm, along the horizon for the thermal grains, towards the next wall when a decay approaches.
 
 ## Calculation, observation and perception
 
-The universes described by the model cannot currently be observed directly. They exist here as mathematical possibilities, accessible through theoretical descriptions and numerical calculations rather than empirical observation.
+The universes described by the model cannot be observed. They exist as mathematical possibilities, accessible only through theory and calculation. _Paysage cosmique_ takes this limit as its starting point. It does not illustrate how these universes might look, but translates their mathematical properties into another perceptual dimension, so that structures beyond the reach of human perception can be listened to and inhabited, for the duration of a journey.
 
-_Paysage cosmique_ approaches this limitation as the starting point for an artistic investigation. The generative system does not attempt to illustrate an established visual appearance of these universes, but translates their mathematical properties into a different perceptual dimension.
+## Realisation
 
-Sound and light become means of exploring structures that remain beyond direct human perception. Between the rigour of physical calculation and the openness of sensory experience, the work invites audiences to inhabit, for the duration of a journey, a landscape of possible universes that can be calculated but not observed.
+Physical model and score: Python. Sound: SuperCollider, stereo. Images: Bevy, rendered offline and synchronised with the audio.
+
+## Sources
+
+> R. Bousso, J. Polchinski, _Quantization of four-form fluxes and dynamical neutralization of the cosmological constant_, JHEP 06 (2000) 006
+
+> J. D. Brown, C. Teitelboim, _Neutralization of the cosmological constant by membrane creation_, Nucl. Phys. B 297 (1988) 787
+
+> S. Coleman, F. De Luccia, _Gravitational effects on and of vacuum decay_, Phys. Rev. D 21 (1980) 3305
+
+> G. W. Gibbons, S. W. Hawking, _Cosmological event horizons, thermodynamics, and particle creation_, Phys. Rev. D 15 (1977) 2738
+
+> J. B. Hartle, S. W. Hawking, _Wave function of the Universe_, Phys. Rev. D 28 (1983) 2960
+
+> S.T. Yau, S. Nadis, _The Shape of Inner Space: String Theory and the Geometry of the Universe's Hidden Dimensions_ (2010)
+
+> L. Susskind, _The anthropic landscape of string theory_ (2003)
