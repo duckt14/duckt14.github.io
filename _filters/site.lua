@@ -1027,6 +1027,19 @@ local function nav_html(site_title, mode, current_href)
 end
 
 ---------------------------------------------------------------------------
+-- Site settings (_data/site.yml, edited from the admin panel)
+---------------------------------------------------------------------------
+
+local function site_settings()
+  local fh = io.open(PROJECT .. "/_data/site.yml", "r")
+  if not fh then return {} end
+  local doc = pandoc.read("---\n" .. fh:read("a") .. "\n---\n", "markdown")
+  fh:close()
+  return doc.meta
+end
+local SETTINGS = site_settings()
+
+---------------------------------------------------------------------------
 -- Required fields: incomplete pages are listed while the site is built
 ---------------------------------------------------------------------------
 
@@ -1120,7 +1133,7 @@ function Pandoc(doc)
     pandoc.Div({
       nav,
       pandoc.Div({ pandoc.Div(content, { class = "site-content" }) }, { class = "site-main" }),
-    }, { class = "site site-" .. kind })
+    }, { class = "site site-" .. kind .. " math-" .. (str(SETTINGS.math_font) == "sans" and "sans" or "serif") })
   })
   return doc
 end

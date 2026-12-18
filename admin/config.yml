@@ -127,7 +127,7 @@ collections:
           - { name: city, label: Città, widget: string }
           - { name: country, label: Paese, widget: string }
       - { name: position, label: Ordine manuale, widget: number, value_type: int, required: false, hint: "Lascia vuoto: le opere sono ordinate per anno. Un numero più alto porta l'opera più in alto." }
-      - { name: body, label: Descrizione, widget: markdown }
+      - { name: body, label: Descrizione, widget: markdown, modes: [raw, rich_text] }
 
   # -------------------------------------------------------
   - name: events
@@ -187,7 +187,7 @@ collections:
           - { name: image, label: Immagine, widget: image }
           - { name: caption, label: Didascalia, widget: string, required: false }
       - { name: hide_from_cv, label: Non mostrare nel CV, widget: boolean, default: false, required: false }
-      - { name: body, label: Descrizione, widget: markdown, required: false }
+      - { name: body, label: Descrizione, widget: markdown, required: false, modes: [raw, rich_text] }
 
   # -------------------------------------------------------
   - name: lab
@@ -232,7 +232,7 @@ collections:
         fields:
           - { name: image, label: Immagine, widget: image }
           - { name: caption, label: Didascalia, widget: string, required: false }
-      - { name: body, label: Descrizione, widget: markdown }
+      - { name: body, label: Descrizione, widget: markdown, modes: [raw, rich_text] }
 
   # -------------------------------------------------------
   - name: library
@@ -268,7 +268,7 @@ collections:
           - { name: publisher, label: "Editore / etichetta / casa di produzione", widget: string }
           - { name: url, label: Link, widget: string, required: false }
           - { name: note, label: Nota, widget: string, required: false }
-      - { name: body, label: Testo introduttivo, widget: markdown, required: false }
+      - { name: body, label: Testo introduttivo, widget: markdown, required: false, modes: [raw, rich_text] }
 
   # -------------------------------------------------------
   - name: pages
@@ -287,7 +287,7 @@ collections:
               - { name: label, label: Etichetta, widget: string, hint: "Es. E-mail" }
               - { name: text, label: Testo visibile, widget: string }
               - { name: url, label: Link, widget: string, required: false, hint: "Per l'e-mail: mailto:indirizzo" }
-          - { name: body, label: Bio, widget: markdown }
+          - { name: body, label: Bio, widget: markdown, modes: [raw, rich_text] }
 
       - name: cv
         label: CV
@@ -480,13 +480,25 @@ collections:
                 summary: "{{fields.title}}"
                 fields: [*sec_title, *sec_show]
 
+      - name: settings
+        label: Impostazioni del sito
+        file: _data/site.yml
+        fields:
+          - name: math_font
+            label: Font delle formule matematiche
+            widget: select
+            default: serif
+            options:
+              - { label: "STIX Two Math (con grazie)", value: serif }
+              - { label: "Noto Sans Math (senza grazie)", value: sans }
+
       - name: artworks_page
         label: "Sezione: Artworks"
         file: artworks.md
         fields: &section_fields
           - { name: title, label: Nome nel menu, widget: string }
           - { name: position, label: Posizione nel menu, widget: number, value_type: int }
-          - { name: body, label: Testo della pagina di sezione, widget: markdown, required: false }
+          - { name: body, label: Testo della pagina di sezione, widget: markdown, required: false, modes: [raw, rich_text] }
       - { name: events_page, label: "Sezione: Events", file: events.md, fields: *section_fields }
       - { name: lab_page, label: "Sezione: Lab", file: lab.md, fields: *section_fields }
       - { name: library_page, label: "Sezione: Library", file: library.md, fields: *section_fields }

@@ -14,6 +14,8 @@
 @font-face { font-family: "Albert Sans"; font-style: italic; font-weight: 500; font-display: swap; src: url("fonts/AlbertSans-MediumItalic.woff2") format("woff2"); }
 @font-face { font-family: "Fragment Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/FragmentMono-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Fragment Mono"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/FragmentMono-Italic.woff2") format("woff2"); }
+@font-face { font-family: "STIX Two Math"; font-display: swap; src: url("fonts/STIXTwoMath-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans Math"; font-display: swap; src: url("fonts/NotoSansMath-Regular.woff2") format("woff2"); }
 
 :root {
   --ink: #111111;
@@ -205,6 +207,24 @@ code { font-size: 0.85em; }
 .info p:last-child { margin-bottom: 0; }
 
 .contacts { margin-top: var(--line); }
+
+/* Formulas (MathML). The math font is chosen in the admin panel:
+   Pages → Site settings. Display formulas sit on the left edge,
+   like everything else on the page. */
+.math-serif math { font-family: "STIX Two Math", math; }
+.math-sans  math { font-family: "Noto Sans Math", math; }
+math { font-size: 1em; }
+math[display="block"] {
+  display: block math;
+  width: fit-content;          /* the box hugs the formula, so it starts on the left edge */
+  max-width: 100%;
+  margin: calc(var(--line) * 0.8) 0;
+  math-style: normal;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+/* formulas inside a line do not open up the line spacing */
+math:not([display="block"]) { line-height: 0; }
 
 /* Images and players */
 .media,

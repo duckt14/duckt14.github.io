@@ -39,6 +39,7 @@ filters:
 format:
   html:
     theme: none
+    html-math-method: mathml      # formulas become MathML at build time: no scripts
     minimal: true
     css: assets/site.css
     title-block-style: none

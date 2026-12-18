@@ -11,15 +11,15 @@ _Paysage cosmique_ is a generative audiovisual work about the possibility that o
 
 ## The landscape of possible universes
 
-String theory requires space to have more dimensions than the three we perceive. The additional ones are curled up at every point, too small to be detected, and they contain \*cycles\*, closed surfaces that cannot be shrunk away, like the hole of a ring. Fields of force can wrap around these cycles, much as magnetic field lines thread a coil, and their strength comes only in whole units. A universe is therefore described by a list of whole numbers, its \*fluxes\*, one for each cycle.
+String theory requires space to have more dimensions than the three we perceive. The additional ones are curled up at every point, too small to be detected, and they contain *cycles*, closed surfaces that cannot be shrunk away, like the hole of a ring. Fields of force can wrap around these cycles, much as magnetic field lines thread a coil, and their strength comes only in whole units. A universe is therefore described by a list of whole numbers, its *fluxes*, one for each cycle.
 
 In 2000 Raphael Bousso and Joseph Polchinski showed that each flux adds energy to empty space, so that the energy of a universe is
 
-$$V(n) = \Lambda_0 + \tfrac{1}{2}\sum\_{i=1}^{J} (n_i\\, q_i)^2$$
+$$V(n) = \Lambda_0 + \tfrac{1}{2}\sum_{i=1}^{J} (n_i\, q_i)^2$$
 
-where \*nᵢ\* are the fluxes, \*qᵢ\* the charges of the cycles and Λ₀ a negative constant. With many cycles the possible universes form a lattice so dense in energy that some of them fall almost exactly at zero, which offers a natural explanation for the tiny cosmological constant of our own universe. Leonard Susskind later called this space of possibilities the \*landscape\*.
+where $n_i$ are the fluxes, $q_i$ the charges of the cycles and $\Lambda_0$ a negative constant. With many cycles the possible universes form a lattice so dense in energy that some of them fall almost exactly at zero, which offers a natural explanation for the tiny cosmological constant of our own universe. Leonard Susskind later called this space of possibilities the *landscape*.
 
-A universe is not eternal. Quantum mechanics allows it to decay: a membrane is born, absorbs one unit of flux and becomes the wall of a bubble in which a new universe grows. A universe with positive energy expands, has a horizon and glows with a faint temperature; the closer its energy to zero, the colder, vaster and slower it is. A universe with negative energy ends in a collapse, a \*crunch\*.
+A universe is not eternal. Quantum mechanics allows it to decay: a membrane is born, absorbs one unit of flux and becomes the wall of a bubble in which a new universe grows. A universe with positive energy expands, has a horizon and glows with a faint temperature; the closer its energy to zero, the colder, vaster and slower it is. A universe with negative energy ends in a collapse, a *crunch*.
 
 ## The journeys
 
@@ -39,9 +39,9 @@ The composition therefore lies in choosing the correspondences between physical 
 
 At the centre of the sound is a microtonal organ of 8 to 24 voices, one for each cycle of the hidden dimensions. Each universe is a chord, and each step of the journey moves a single voice by a few cents, gliding at between 4 and 40 cents per second, while every other voice stays where it is.
 
-- _Pitch and harmony_. The charges of the cycles are the eigenvalues of the Cartan matrix of a \*D\*\_J singularity, the geometry of cycles that touch in a chain. Their ratios, folded into the octave, form the skeleton of the scale, with no tempered or traditional pitch. Each degree is then shifted in proportion to its flux.
+- _Pitch and harmony_. The charges of the cycles are the eigenvalues of the Cartan matrix of a $D_J$ singularity, the geometry of cycles that touch in a chain. Their ratios, folded into the octave, form the skeleton of the scale, with no tempered or traditional pitch. Each degree is then shifted in proportion to its flux.
 - _Timbre_. Each pipe sounds the vibration modes of a bubble wall instead of natural harmonics. A low drone, between 35 and 120 Hz and fixed for each landscape, is tuned to the spectrum of a vibrating string.
-- _Rhythm_. Each flux becomes a rhythm: \*nᵢ\* attacks spread as evenly as possible over a cycle of 5 to 16 steps. Cycles of different lengths drift out of phase, and when a decay changes a flux, one attack is added or removed. The pulse follows the Hubble time, and becomes extremely slow near zero energy.
+- _Rhythm_. Each flux becomes a rhythm: $n_i$ attacks spread as evenly as possible over a cycle of 5 to 16 steps. Cycles of different lengths drift out of phase, and when a decay changes a flux, one attack is added or removed. The pulse follows the Hubble time, and becomes extremely slow near zero energy.
 - _Density and space_. The Gibbons–Hawking temperature governs the density and register of thermal grains: hot universes fill the spectrum, cold ones withdraw into the bass. The radius of the horizon sets the time of the echo, and the horizon's own resonances become bells, damped when hot and ringing when cold.
 - _Form_. A Poincaré recurrence brings back a fragment of the past; a symmetry of the cycles makes two voices exchange their places; the collapse of a universe becomes a crunch.
 
