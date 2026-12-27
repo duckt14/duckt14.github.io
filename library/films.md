@@ -143,4 +143,184 @@ entries:
     year: '2025'
     title: Marty Supreme
     publisher: A24
+  - author: Picarella, Leandro
+    year: '2025'
+    title: Segnali di vita
+    publisher: RAI Cinema
+  - author: Tsou, Shih-Ching
+    year: '2025'
+    title: Left-Handed Girl
+    publisher: LHG Films
+  - author: Oshii, Mamoru
+    year: '1985'
+    title: Angel's Egg
+    publisher: Tokuma Shoten
+  - author: Anderson, Paul Thomas
+    year: '2025'
+    title: One Battle After Another
+    publisher: Warner Bros. Pictures
+  - author: Fennell, Emerald
+    year: '2026'
+    title: Wuthering Heights
+    publisher: MRC
+  - author: Hermanus, Oliver
+    year: '2025'
+    title: The History of Sound
+    publisher: End Cue
+  - author: Dosa, Sara
+    year: '2022'
+    title: Fire of Love
+    publisher: Sandbox Films
+  - author: Sossai, Francesco
+    year: '2025'
+    title: Le città di pianura
+    publisher: Vivo Film
+  - author: Song, Celine
+    year: '2025'
+    title: Materialists
+    publisher: A24
+  - author: Ferrario, Davide
+    year: '2023'
+    title: 'Umberto Eco: la biblioteca del mondo'
+    publisher: RAI Cinema
+  - author: Chan-wook, Park
+    year: '2025'
+    title: No Other Choice
+    publisher: CJ ENM Studios
+  - author: Nicchirelli, Susanna
+    year: '2020'
+    title: Miss Marx
+    publisher: Vivo Film
+  - author: Moll, Dominik
+    year: '2022'
+    title: La Nuit du 12
+    publisher: Haut et Court
+  - author: De Biasi, Volfango
+    year: '2017'
+    title: Crazy for Football
+    publisher: Skydancers
+  - author: Riondino, Michele
+    year: '2023'
+    title: Palazzina LAF
+    publisher: Palomar
+  - author: Audiard, Jacques
+    year: '2005'
+    title: De battre mon cœur s'est arrêté
+    publisher: Why Not Productions
+  - author: Wertmüller, Lina
+    year: '1974'
+    title: Travolti da un insolito destino nell'azzurro mare d'agosto
+    publisher: Medusa Distribuzione
+  - author: Scott, Ridley
+    year: '2015'
+    title: The Martian
+    publisher: Genre Films
+  - author: De Bertoldi, Jacopo
+    year: '2020'
+    title: This is not Cricket
+    publisher: RAI Cinema
+  - author: Rappaz, Maxime
+    year: '2023'
+    title: Laissez-Moi
+    publisher: Paraíso Production
+  - author: Jarmusch, Jim
+    year: '1989'
+    title: Mystery Train
+    publisher: JVC
+  - author: Hadjithomas, Joana, Joreige, Khalil
+    year: '2021'
+    title: Memory Box
+    publisher: micro_scope
+  - author: Lennard, Elizabeth
+    year: '1985'
+    title: Tokyo melody, un film sur Ryuichi Sakamoto
+    publisher: Yoroshita Music
+  - author: Berger, Edward
+    year: '2024'
+    title: Conclave
+    publisher: FilmNation Entertainment
+  - author: Anspaugh, David
+    year: '1986'
+    title: Hoosiers
+    publisher: De Haven Productions
+  - author: Guadagnino, Luca
+    year: '2024'
+    title: Queer
+    publisher: Fremantle
+  - author: Rovner, Lisa
+    year: '2021'
+    title: Sisters with Transistors
+    publisher: Anna Lena Films
+  - author: Courcol, Emmanuel
+    year: '2024'
+    title: En fanfare
+    publisher: Agat Films & Cie
+  - author: Coppola, Gia
+    year: '2024'
+    title: The Last Showgirl
+    publisher: Utopia
+  - author: Haugerud, Dag Johan
+    year: '2024'
+    title: Dreams
+    publisher: Motlys
+  - author: Kaye, Tony
+    year: '2011'
+    title: Detachment
+    publisher: Paper Street Films
+  - author: White, Ryan
+    year: '2022'
+    title: Good Night Oppy
+    publisher: Amazon Studios
+  - author: Joon-Ho, Bong
+    year: '2025'
+    title: Mickey 17
+    publisher: Plan B Entertainment
+  - author: Adra, Basel, Ballal, Hamdan, Abraham, Yuval, Szor, Rachel
+    year: '2024'
+    title: No Other Land
+    publisher: Yabayay Media
+  - author: Jacquot, Benoît
+    year: '2025'
+    title: Belle
+    publisher: Macassar Productions
+  - author: Cuarón, Alfonso
+    year: '2013'
+    title: Gravity
+    publisher: Esperanto Filmoj
+  - author: Davaa, Byambasuren
+    year: '2005'
+    title: The Cave Of The Yellow Dog
+    publisher: BKM Film
+  - author: Davaa, Byambasuren
+    year: '2004'
+    title: The Story of the Weeping Camel
+    publisher: Prokino Filmverleih
+  - author: Sorrentino, Paolo
+    year: '2004'
+    title: Le conseguenze dell'amore
+    publisher: Medusa Film
+  - author: Chazelle, Damien
+    year: '2018'
+    title: First Man
+    publisher: Universal Picture
+  - author: Haynes, Todd
+    year: '2007'
+    title: I'm Not There
+    publisher: Endgame Entertainment
+  - author: Nguyen, Bao
+    year: '2024'
+    title: The Greatest Night in Pop
+    publisher: Dorothy St Pictures
+  - author: Zilbalodis, Gints
+    year: '2024'
+    title: Flow
+    publisher: Dream Well Studio
+  - author: Fiorello, Giuseppe
+    year: '2023'
+    title: Stranizza d'amuri
+    publisher: Iblafilm
+  - author: Hallström, Lasse
+    year: '1993'
+    title: What's Eating Gilbert Grape
+    publisher: Paramount Pictures
 ---
