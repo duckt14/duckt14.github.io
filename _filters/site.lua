@@ -566,8 +566,17 @@ end
 
 local function lab_page(meta, body)
   local out = pandoc.Blocks({})
-  out:extend(body)
-  out:extend(embeds_blocks(meta.embeds))
+  -- media before or after the description, as chosen in each entry;
+  -- the details (type, year, links…) always come last
+  local media = media_blocks(meta.media, str(meta.title))
+  media:extend(embeds_blocks(meta.embeds))                -- older entries
+  media:extend(images_blocks(meta.images, str(meta.title)))
+  local desc = #body > 0 and pandoc.Blocks({ pandoc.Div(body, { class = "description" }) }) or pandoc.Blocks({})
+  if str(meta.media_position) == "before" then
+    out:extend(media); out:extend(desc)
+  else
+    out:extend(desc); out:extend(media)
+  end
   local info = pandoc.Blocks({})
   local simple = {}
   for _, f in ipairs({ { "kind", "Type" }, { "year", "Year" }, { "license_name", "License" } }) do
@@ -587,7 +596,6 @@ local function lab_page(meta, body)
   end
   if #used > 0 then info:insert(block_list("Used in", used)) end
   if #info > 0 then out:insert(pandoc.Div(info, { class = "info" })) end
-  out:extend(images_blocks(meta.images, str(meta.title)))
   return out
 end
 
@@ -625,6 +633,37 @@ local function library_entry(e)
   return pandoc.Para(inl)
 end
 
+-- Alphabetical key that ignores accents, as in a printed index:
+-- Čehov sorts with C, Pálfi with P, Guédiguian with G.
+local FOLD = {}
+do
+  local groups = {
+    a = "àáâãäåāăą", c = "çćĉċč", d = "ďđ", e = "èéêëēĕėęě", g = "ĝğġģ", h = "ĥħ",
+    i = "ìíîïĩīĭįı", j = "ĵ", k = "ķ", l = "ĺļľŀł", n = "ñńņňŉ", o = "òóôõöøōŏő",
+    r = "ŕŗř", s = "śŝşšș", t = "ţťŧț", u = "ùúûüũūŭůűų", w = "ŵ", y = "ýÿŷ", z = "źżž",
+    ae = "æ", oe = "œ", ss = "ß",
+  }
+  for base, chars in pairs(groups) do
+    for _, cp in utf8.codes(chars) do
+      FOLD[utf8.char(cp)] = base
+      local up = utf8.char(cp):upper()
+      FOLD[up] = base
+    end
+  end
+end
+
+local function sort_key(s)
+  s = pandoc.text.lower(str(s))
+  local out = {}
+  for _, cp in utf8.codes(s) do
+    if not (cp >= 0x300 and cp <= 0x36F) then          -- drop combining accents
+      local ch = utf8.char(cp)
+      out[#out + 1] = FOLD[ch] or ch
+    end
+  end
+  return table.concat(out)
+end
+
 local function library_page(meta, body)
   local out = pandoc.Blocks({})
   out:extend(body)
@@ -632,13 +671,27 @@ local function library_page(meta, body)
   for _, e in ipairs(list(meta.entries)) do entries[#entries + 1] = e end
   if str(meta.sort) ~= "manual" then
     table.sort(entries, function(a, b)
-      local x, y = str(a.author):lower(), str(b.author):lower()
+      local x, y = sort_key(a.author), sort_key(b.author)
       if x ~= y then return x < y end
       return str(a.year) < str(b.year)
     end)
   end
+  -- as in a printed bibliography: from the second work of the same
+  -- author on, the name is replaced by a dash and the entries form a group
   local bib = pandoc.Blocks({})
-  for _, e in ipairs(entries) do bib:insert(library_entry(e)) end
+  local last = nil
+  for _, e in ipairs(entries) do
+    local who = str(e.author)
+    local same = who ~= "" and last ~= nil and who:lower() == last:lower()
+    local shown = e
+    if same then
+      shown = {}
+      for k, v in pairs(e) do shown[k] = v end
+      shown.author = "———"
+    end
+    bib:insert(pandoc.Div({ library_entry(shown) }, { class = same and "bib-entry same-author" or "bib-entry" }))
+    last = who
+  end
   out:insert(pandoc.Div(bib, { class = "bibliography" }))
   return out
 end
@@ -1138,6 +1191,44 @@ function Pandoc(doc)
   return doc
 end
 
+-- Tables written in the descriptions: a column whose cells are all
+-- measurements (they start with a number) is set in mono and aligned
+-- right, like an instrument readout; empty header rows are dropped.
+local function is_numeric(cell)
+  local t = trim(stringify(cell.contents))
+  return t:match("^[%+%-−±~≈<>]?%s*%d") ~= nil
+end
+
+function Table(tbl)
+  local rows = {}
+  for _, body in ipairs(tbl.bodies) do
+    for _, r in ipairs(body.body) do rows[#rows + 1] = r end
+  end
+  local ncols = #tbl.colspecs
+  for c = 1, ncols do
+    local numeric, seen = true, 0
+    for _, r in ipairs(rows) do
+      local cell = r.cells[c]
+      if cell and trim(stringify(cell.contents)) ~= "" then
+        seen = seen + 1
+        if not is_numeric(cell) then numeric = false end
+      end
+    end
+    if numeric and seen > 0 then
+      for _, r in ipairs(rows) do
+        local cell = r.cells[c]
+        if cell then cell.attr.classes:insert("num") end
+      end
+      if tbl.colspecs[c][1] == "AlignDefault" then tbl.colspecs[c][1] = "AlignRight" end
+    end
+  end
+  -- drop a header row with no text (written as | | | in Markdown)
+  local head_text = ""
+  for _, r in ipairs(tbl.head.rows) do head_text = head_text .. stringify(r) end
+  if trim(head_text) == "" then tbl.head.rows = pandoc.List({}) end
+  return pandoc.Div({ tbl }, { class = "table-wrap" })
+end
+
 -- Root-relative paths written inside the free text ("/images/…") also work
 function Image(el)
   el.src = url(el.src)
@@ -1155,6 +1246,6 @@ function Link(el)
 end
 
 return {
-  { Image = Image, Link = Link },
+  { Image = Image, Link = Link, Table = Table },
   { Pandoc = Pandoc },
 }

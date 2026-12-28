@@ -226,7 +226,9 @@ math[display="block"] {
 .media,
 .images { display: grid; gap: calc(var(--line) * 0.5); }
 .images { margin-top: var(--line); }
-.media + .description { margin-top: calc(var(--line) * 2); }   /* one fixed module: the work ends, the text begins */
+.media + .description,
+.description + .media,
+.description + .images { margin-top: calc(var(--line) * 2); }   /* one fixed module: the work ends, the text begins */
 .figure { margin: 0; }
 .figure img { display: block; width: 100%; height: auto; }
 .caption { font-size: calc(var(--mono-size) * 0.75); line-height: 1.4; color: var(--muted); margin-top: 0.5em; }
@@ -238,14 +240,55 @@ math[display="block"] {
 .embed iframe { display: block; width: 100%; max-width: 100%; border: 0; }
 .embed iframe[src*="youtube"], .embed iframe[src*="vimeo"] { aspect-ratio: 16 / 9; height: auto; }
 
+/* Tables in the descriptions: the same quiet register as the lists
+   (a little smaller than the text), a black rule above and below,
+   hairlines between rows; measurement columns in mono, right-aligned */
+.table-wrap { margin: var(--line) 0; overflow-x: auto; }
+.site-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  line-height: 1.32;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.site-content th,
+.site-content td {
+  padding: 0.42em 1.2em 0.42em 0;
+  vertical-align: baseline;
+  text-align: left;
+}
+.site-content th:last-child,
+.site-content td:last-child { padding-right: 0; }
+.site-content tbody tr + tr td { border-top: 1px solid rgba(0, 0, 0, 0.14); }
+.site-content th {
+  font-family: var(--mono);
+  font-size: var(--mono-size);
+  font-weight: 400;
+  color: var(--muted);
+  border-bottom: 1px solid var(--ink);
+}
+.site-content td.num,
+.site-content th.num { text-align: right; }
+.site-content td.num {
+  font-family: var(--mono);
+  font-size: var(--mono-size);
+  white-space: nowrap;
+}
+.site-content table caption { caption-side: bottom; text-align: left; font-family: var(--mono); font-size: calc(var(--mono-size) * 0.75); color: var(--muted); padding-top: 0.6em; }
+
 /* CV: a mono column for the years, as in the PDF */
 .cv-section { margin-bottom: var(--line); }
 .cv-section > p { margin-bottom: 0; }
 .cv-row { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); column-gap: 0.6em; align-items: baseline; margin-bottom: calc(var(--line) * 0.3); }
 .cv-period p, .cv-text p { margin: 0; }
 
-/* Library */
-.bibliography p { margin: 0; }
+/* Library — a printed bibliography: hanging indent so each author stands
+   out, air between authors, tighter lines inside the group of works by
+   the same author (whose name is replaced by a dash) */
+.bibliography p { margin: 0; padding-left: 1.6em; text-indent: -1.6em; }
+.bib-entry + .bib-entry { margin-top: calc(var(--line) * 0.55); }
+.bib-entry.same-author { margin-top: calc(var(--line) * 0.12); }
 .bibliography .note { color: var(--muted); }
 
 /* ---------- Bar shown on small screens while scrolling ---------- */

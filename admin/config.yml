@@ -81,7 +81,7 @@ collections:
         widget: list
         required: false
         hint: "Compaiono per primi nella pagina, nell'ordine scelto qui. Trascina per riordinare."
-        types:
+        types: &media_types
           - name: image
             label: Immagine
             widget: object
@@ -219,19 +219,19 @@ collections:
         fields:
           - { name: label, label: Testo, widget: string }
           - { name: url, label: Indirizzo, widget: string }
-      - name: embeds
-        label: Video (codice di incorporamento)
+      - name: media_position
+        label: Posizione dei media
+        widget: select
+        default: after
+        options:
+          - { label: Prima della descrizione, value: before }
+          - { label: Dopo la descrizione, value: after }
+      - name: media
+        label: Media (immagini, video, audio)
         widget: list
         required: false
-        fields:
-          - { name: code, label: Codice, widget: text }
-      - name: images
-        label: Immagini
-        widget: list
-        required: false
-        fields:
-          - { name: image, label: Immagine, widget: image }
-          - { name: caption, label: Didascalia, widget: string, required: false }
+        hint: "Immagini, video e audio, nell'ordine scelto qui. Trascina per riordinare."
+        types: *media_types
       - { name: body, label: Descrizione, widget: markdown, modes: [raw, rich_text] }
 
   # -------------------------------------------------------
