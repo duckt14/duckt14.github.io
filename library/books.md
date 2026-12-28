@@ -99,7 +99,7 @@ entries:
     year: '2013'
     title: The Spark of Life. Electricity in the Human Body
     publisher: Penguin
-  - author: Ward, Peter
+  - author: Ward, Peter Douglas
     year: '2007'
     title: Life As We Do Not Know It. The Nasa Search for and Synthesis of Alien Life
     publisher: Penguin
@@ -251,4 +251,32 @@ entries:
     year: '1997'
     title: La trama della realtà
     publisher: Einaudi
+  - author: Di Scipio, Agostino
+    year: '2021'
+    title: Circuiti del tempo. Un percorso storico-critico nella creatività musicale elettroacustica e informatica
+    publisher: Libreria musicale italiana
+  - author: Schneider, Marius
+    year: '2007'
+    title: Il significato della musica
+    publisher: SE
+  - author: Lloyd, Karen G.
+    year: '2025'
+    title: Intraterrestrials. Discovering The Strangest Life on Earth
+    publisher: Princeton University Press
+  - author: Bonnet, François J., Debade, Nicolas, Négrier, Jules, Richier, Emmanuel
+    year: '2026'
+    title: Acousmonium Handbook
+    publisher: Shelter Press
+  - author: Guattari, Félix
+    year: '2024'
+    title: L'eterogenesi nella creazione musicale
+    publisher: Orthotes
+  - author: Bonnet, François J., Sanson, Bartolomé
+    year: '2019'
+    title: Spectres. Composing Listening
+    publisher: Shelter Press
+  - author: Wallin, Nils Lennart, Merker, Björn, Brown, Steven
+    year: '2001'
+    title: The origins of music
+    publisher: MIT Press
 ---
