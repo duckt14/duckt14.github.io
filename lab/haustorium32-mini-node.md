@@ -3,10 +3,14 @@ title: HAUSTORIUM32 Mini Node
 draft: false
 kind: Hardware
 year: 2026
-media_position: after
+media_position: before
 media:
-- type: image
-  image: /images/uploads/haustorium32_mini_node-front.webp
+  - type: image
+    image: /images/uploads/haustorium32_mini_node-front.webp
+  - type: image
+    image: /images/uploads/haustorium32_mini_node-board.webp
+  - type: image
+    image: /images/uploads/haustorium32_mini_node-case.webp
 ---
 
 A small, battery-free instrument that listens to the electrical life of a
