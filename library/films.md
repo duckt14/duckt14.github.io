@@ -523,4 +523,28 @@ entries:
     year: '1998'
     title: Perfect Blue
     publisher: Madhouse
+  - author: Baker, Sean
+    year: '2015'
+    title: Tangerine
+    publisher: Through Films
+  - author: Ki-duk, Kim
+    year: '2000'
+    title: The Isle
+    publisher: Myung Films
+  - author: Fargeat, Coralie
+    year: '2024'
+    title: The Substance
+    publisher: Working Title
+  - author: Kapadia, Payal
+    year: '2024'
+    title: All We Imagine as Light
+    publisher: Petit Chaos
+  - author: Audiard, Jacques
+    year: '2024'
+    title: Emilia Pérez
+    publisher: Why Not Productions
+  - author: Baker, Sean
+    year: '2024'
+    title: Anora
+    publisher: Cre Film
 ---
